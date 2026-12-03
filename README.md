@@ -9,6 +9,7 @@ Each remediation lives in its own folder with its scripts and a README describin
 | Folder | Version | Purpose | Detection | Remediation |
 |---|---|---|---|---|
 | [Intune-OracleJava](Intune-OracleJava/) | 1.1.0 | Find and uninstall Oracle Java (JRE/JDK) | Inventories Oracle Java from the registry and disk, classifies commercial vs OpenJDK builds, and reports through *Pre-remediation detection output*. | Silently uninstalls registered Oracle Java and Java Auto Updater, with exclusions for approved installs. Includes a Graph CSV report script. |
+| [Intune-BrowserFavorites](Intune-BrowserFavorites/) | 1.0.0 | Default favorites in Edge and Chrome | Checks that the Edge `ManagedFavorites` and Chrome `ManagedBookmarks` policies match the configured list (and that the favorites bar is on). | Writes both policies to HKLM as a locked "Swedavia" folder on the favorites bar. *Favorites list is still placeholder links.* |
 
 ## Folder layout
 
