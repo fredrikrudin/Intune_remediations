@@ -18,6 +18,7 @@ Each remediation lives in its own folder with its scripts and a README (in Swedi
 | [Intune-M365Companions](Intune-M365Companions/) | 1.0.0 | Remove the Microsoft 365 Companion apps (People, Files, Calendar) | Flags `Microsoft.M365Companions` if installed for any user or provisioned. | Removes the app for all users and removes the provisioned package. |
 | [Intune-CompanyPortal](Intune-CompanyPortal/) | 1.0.0 | Install the Intune Company Portal without winget | Checks that `Microsoft.CompanyPortal` is provisioned, or installed for at least one user (`$RequireProvisioned`). | Provisions an offline package from a share or HTTPS .zip (`Add-AppxProvisionedPackage`), with a Store install through the MDM WMI bridge (`StoreInstallMethod`) as fallback. |
 | [Intune-ChromeUpdate](Intune-ChromeUpdate/) | 1.1.0 | Keep Google Chrome on the latest Stable version | Compares the machine-wide `chrome.exe` (and a staged `new_chrome.exe`) with the latest Stable version from Google's VersionHistory API. Compliant if Chrome isn't installed or the API can't be reached. | Installs Google's signature-checked 64-bit Enterprise MSI silently without closing Chrome, and shows a "restart Chrome" toast to logged-on users when the update waits for a browser restart. |
+| [Intune-FirefoxEsrUpdate](Intune-FirefoxEsrUpdate/) | 1.0.0 | Keep Mozilla Firefox ESR on the latest ESR version | Compares the machine-wide Firefox ESR with the latest version on its ESR branch from Mozilla's product-details API (or the newest ESR if the branch is no longer supported, or always with `$AllowMajorUpgrade`). Compliant if Firefox ESR isn't installed or the API can't be reached. | Installs Mozilla's signature-checked ESR MSI (same language and architecture, keeps the `distribution` folder). If Firefox is running, defers and shows a "close Firefox" toast at most once a day. |
 
 ## Before rollout
 
@@ -33,6 +34,7 @@ Pilot each remediation on a small group first. Some also need action before or a
 | Intune-M365Companions | Turn off automatic installation of the companion apps in the Microsoft 365 Apps admin center, or they will keep coming back. |
 | Intune-CompanyPortal | Set `$OfflineSource` to a share or HTTPS .zip with the offline package (fetched with `winget download` on an admin machine). Keep `$RequireProvisioned` identical in both scripts. |
 | Intune-ChromeUpdate | Allow `versionhistory.googleapis.com` and `dl.google.com` for SYSTEM through the proxy. Check that no ConfigMgr deployment or Chrome update policy pins an older version. |
+| Intune-FirefoxEsrUpdate | Allow `product-details.mozilla.org` and `archive.mozilla.org` for SYSTEM through the proxy. Decide on `$AllowMajorUpgrade` (identical in both scripts). Use an Hourly schedule so deferred updates install once Firefox is closed. |
 
 ## Folder layout
 
