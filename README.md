@@ -16,6 +16,7 @@ Each remediation lives in its own folder with its scripts and a README (in Swedi
 | [Intune-TakeATest](Intune-TakeATest/) | 1.0.0 | Put shared devices in Windows *Take a Test* kiosk mode | Checks through the MDM WMI bridge (`MDM_SecureAssessment`) that `LaunchURI` and `TesterAccount` match the configured test URL and account, and that the local test account exists. | Sets the SecureAssessment CSP locally and creates a password-less local test account if needed. Has a `$Remove` switch to clear the configuration. |
 | [Intune-NewOutlook](Intune-NewOutlook/) | 1.0.0 | Remove the new Outlook for Windows app | Flags `Microsoft.OutlookForWindows` if installed for any user, provisioned, or if the `UScheduler_Oobe\OutlookUpdate` key that lets Windows Update reinstall it exists. | Removes the app for all users, removes the provisioned package and deletes the `OutlookUpdate` key. |
 | [Intune-M365Companions](Intune-M365Companions/) | 1.0.0 | Remove the Microsoft 365 Companion apps (People, Files, Calendar) | Flags `Microsoft.M365Companions` if installed for any user or provisioned. | Removes the app for all users and removes the provisioned package. |
+| [Intune-CompanyPortal](Intune-CompanyPortal/) | 1.0.0 | Install the Intune Company Portal without winget | Checks that `Microsoft.CompanyPortal` is provisioned, or installed for at least one user (`$RequireProvisioned`). | Provisions an offline package from a share or HTTPS .zip (`Add-AppxProvisionedPackage`), with a Store install through the MDM WMI bridge (`StoreInstallMethod`) as fallback. |
 
 ## Before rollout
 
@@ -29,6 +30,7 @@ Pilot each remediation on a small group first. Some also need action before or a
 | Intune-TakeATest | Set the real test URL and account. Check that baselines allow blank-password sign-in, or use an Entra ID/domain account. |
 | Intune-NewOutlook | Hide the "Try the new Outlook" toggle through Settings Catalog (it's per user). |
 | Intune-M365Companions | Turn off automatic installation of the companion apps in the Microsoft 365 Apps admin center, or they will keep coming back. |
+| Intune-CompanyPortal | Set `$OfflineSource` to a share or HTTPS .zip with the offline package (fetched with `winget download` on an admin machine). Keep `$RequireProvisioned` identical in both scripts. |
 
 ## Folder layout
 
