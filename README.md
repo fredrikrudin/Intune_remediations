@@ -17,6 +17,7 @@ Each remediation lives in its own folder with its scripts and a README (in Swedi
 | [Intune-NewOutlook](Intune-NewOutlook/) | 1.0.0 | Remove the new Outlook for Windows app | Flags `Microsoft.OutlookForWindows` if installed for any user, provisioned, or if the `UScheduler_Oobe\OutlookUpdate` key that lets Windows Update reinstall it exists. | Removes the app for all users, removes the provisioned package and deletes the `OutlookUpdate` key. |
 | [Intune-M365Companions](Intune-M365Companions/) | 1.0.0 | Remove the Microsoft 365 Companion apps (People, Files, Calendar) | Flags `Microsoft.M365Companions` if installed for any user or provisioned. | Removes the app for all users and removes the provisioned package. |
 | [Intune-CompanyPortal](Intune-CompanyPortal/) | 1.0.0 | Install the Intune Company Portal without winget | Checks that `Microsoft.CompanyPortal` is provisioned, or installed for at least one user (`$RequireProvisioned`). | Provisions an offline package from a share or HTTPS .zip (`Add-AppxProvisionedPackage`), with a Store install through the MDM WMI bridge (`StoreInstallMethod`) as fallback. |
+| [Intune-ChromeUpdate](Intune-ChromeUpdate/) | 1.1.0 | Keep Google Chrome on the latest Stable version | Compares the machine-wide `chrome.exe` (and a staged `new_chrome.exe`) with the latest Stable version from Google's VersionHistory API. Compliant if Chrome isn't installed or the API can't be reached. | Installs Google's signature-checked 64-bit Enterprise MSI silently without closing Chrome, and shows a "restart Chrome" toast to logged-on users when the update waits for a browser restart. |
 
 ## Before rollout
 
@@ -31,6 +32,7 @@ Pilot each remediation on a small group first. Some also need action before or a
 | Intune-NewOutlook | Hide the "Try the new Outlook" toggle through Settings Catalog (it's per user). |
 | Intune-M365Companions | Turn off automatic installation of the companion apps in the Microsoft 365 Apps admin center, or they will keep coming back. |
 | Intune-CompanyPortal | Set `$OfflineSource` to a share or HTTPS .zip with the offline package (fetched with `winget download` on an admin machine). Keep `$RequireProvisioned` identical in both scripts. |
+| Intune-ChromeUpdate | Allow `versionhistory.googleapis.com` and `dl.google.com` for SYSTEM through the proxy. Check that no ConfigMgr deployment or Chrome update policy pins an older version. |
 
 ## Folder layout
 
