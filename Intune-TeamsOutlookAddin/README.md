@@ -1,4 +1,4 @@
-# Intune-TeamsOutlookAddin v1.1.0
+# Intune-TeamsOutlookAddin v1.1.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -18,7 +18,7 @@ En remediation för Intune som aktiverar **Teams-mötestillägget** (`TeamsAddin
 | Tillägget finns i `DoNotDisableAddinList` | Lägger till det med värdet 1, så att Outlook inte inaktiverar det igen |
 | Tillägget finns inte i `DisabledItems` eller `CrashingAddinList` | Tar bort enbart Teams-posterna |
 
-Outlook stängs aldrig. Om Outlook är igång när något har åtgärdats visas en notis (toast) från "Swedavia IT" som ber användaren starta om Outlook. Notisen är på svenska i svenskt Windows, annars på engelska. Avsändaren ändras i `$ToastSender` och texten i `Get-ToastXml`.
+Outlook stängs aldrig. Om tillägget var avstängt (fel `LoadBehavior` eller listat i `DisabledItems`/`CrashingAddinList`) och Outlook är igång visas en notis (toast) från "Swedavia IT" som ber användaren starta om Outlook. Notisen är på svenska i svenskt Windows, annars på engelska. Avsändaren ändras i `$ToastSender` och texten i `Get-ToastXml`.
 
 ## Skapa remediation i Intune
 
@@ -34,6 +34,8 @@ Outlook stängs aldrig. Om Outlook är igång när något har åtgärdats visas 
 | Enforce script signature check | No (eller Yes om skripten signeras) |
 | Run script in 64-bit PowerShell | **Yes** |
 | Assignment | Pilotgrupp först, schema **Daily** |
+
+Att tillägget bara saknades i `DoNotDisableAddinList` ger ingen notis, eftersom det då redan laddas.
 
 Ingen lokal loggfil skrivs, eftersom skripten körs som användaren. Resultatet syns i Intune.
 
@@ -55,5 +57,6 @@ Ingen lokal loggfil skrivs, eftersom skripten körs som användaren. Resultatet 
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.1.1 | 2026-12-22 | Notis bara när tillägget faktiskt var avstängt |
 | 1.1.0 | 2026-12-22 | Notis som ber användaren starta om Outlook |
 | 1.0.0 | 2026-12-22 | Första versionen |
