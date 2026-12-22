@@ -1,9 +1,9 @@
-# Intune-StaleGroupPolicy v1.0.1
+# Intune-StaleGroupPolicy v1.0.2
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
 
-`SWE-REM-10` – Stale Group Policy Refresh. Hittar domänanslutna klienter, ofta distansanvändare, som inte har hämtat datorpolicy på länge.
+`REM-10` – Stale Group Policy Refresh. Hittar domänanslutna klienter, ofta distansanvändare, som inte har hämtat datorpolicy på länge.
 
 | Fil | Syfte |
 |---|---|
@@ -35,8 +35,8 @@ $MaxAgeDays = 7
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Stale Group Policy Refresh` |
-| Publisher | Swedavia |
+| Name | `Stale Group Policy Refresh` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-StaleGroupPolicy.ps1` |
 | Remediation script file | `Remediate-StaleGroupPolicy.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -48,9 +48,9 @@ Rekommendation: kör detekteringen ensam mot en pilotgrupp i en vecka innan reme
 
 ## Utdata och logg
 
-Varje rad till Intune börjar med `v1.0.1 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
+Varje rad till Intune börjar med `v1.0.2 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-StaleGroupPolicy.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-StaleGroupPolicy.log`
 
 ## Att tänka på
 
@@ -61,5 +61,6 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-StaleGroupPolicy.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard (`Swedavia\Logs\Intune-StaleGroupPolicy.log`) |
+| 1.0.2 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
+| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard |
 | 1.0.0 | 2026-11-25 | Första versionen |

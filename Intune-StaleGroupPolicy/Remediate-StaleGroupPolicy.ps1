@@ -3,10 +3,10 @@
   Free to use - no guarantees given
   Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
-  Package   : SWE-REM-10  Stale Group Policy Refresh
+  Package   : REM-10  Stale Group Policy Refresh
   Script    : Remediate-StaleGroupPolicy.ps1
   Type      : Remediation
-  Version   : 1.0.1
+  Version   : 1.0.2
   Date      : 2026-11-25
   Run as    : SYSTEM | 64-bit PowerShell: Yes | Signature check: per tenant policy
 -------------------------------------------------------------------------------
@@ -21,16 +21,17 @@
 -------------------------------------------------------------------------------
   CHANGELOG
   1.0.0  2026-11-25  Initial release.
-  1.0.1  2026-12-03  Log path aligned with repo convention (Swedavia\Logs\<Folder>.log).
+  1.0.1  2026-12-03  Log path aligned with repo convention.
+  1.0.2  2026-12-22  Company name removed: neutral names and paths.
 ===============================================================================
 #>
 
 $ScriptName    = 'Remediate-StaleGroupPolicy'
-$ScriptVersion = '1.0.1'
+$ScriptVersion = '1.0.2'
 
 $MaxAgeDays = 7   # keep in sync with detection
 
-$LogDir = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 function Write-Log {
     param([string]$Message)
     try {

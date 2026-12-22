@@ -31,13 +31,13 @@
       0 = no Oracle Java found      -> "Without issues"
       1 = Oracle Java found / error -> "With issues"
 
-    Local log : %ProgramData%\Swedavia\Logs\Intune-OracleJava.log
-    Local JSON: %ProgramData%\Swedavia\Logs\Intune-OracleJava.json
+    Local log : %ProgramData%\IntuneRemediations\Logs\Intune-OracleJava.log
+    Local JSON: %ProgramData%\IntuneRemediations\Logs\Intune-OracleJava.json
 
 .NOTES
     Name      : Detect-OracleJava.ps1
     Package   : Intune-OracleJava
-    Version   : 1.1.0
+    Version   : 1.1.1
     Date      : 2026-12-03
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
@@ -45,20 +45,21 @@
     Changelog :
       1.0.0  2026-12-03  First version.
       1.1.0  2026-12-03  Exclusions ($ExcludeNamePattern/$ExcludePathPattern), shared with Remediate-OracleJava.ps1.
+      1.1.1  2026-12-22  Company name removed: neutral names and paths.
 #>
 
 [CmdletBinding()]
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion = '1.1.0'
+$ScriptVersion = '1.1.1'
 $DeepScan      = $false   # $true = also scan all of Program Files (x64/x86) and top-level folders on the system drive (slower, finds bundled JREs)
 # Exclusions (regex, '' = none). KEEP IN SYNC with Remediate-OracleJava.ps1.
 # Example: $ExcludePathPattern = '\\SomeVendor\\App\\jre'
 $ExcludeNamePattern = ''
 $ExcludePathPattern = ''
 $MaxOutput     = 2000     # Intune keeps max 2048 characters of output
-$LogDir        = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir        = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile       = Join-Path $LogDir 'Intune-OracleJava.log'
 $JsonFile      = Join-Path $LogDir 'Intune-OracleJava.json'
 #endregion

@@ -1,9 +1,9 @@
-# Intune-DefenderHealth v1.0.1
+# Intune-DefenderHealth v1.0.2
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
 
-`SWE-REM-05` – Defender Health. Stöd för flytten av arbetsbelastningen *Endpoint Protection*. Kontrollerar att Microsoft Defender Antivirus är aktivt och uppdaterat och att SCEP-klienten är borttagen.
+`REM-05` – Defender Health. Stöd för flytten av arbetsbelastningen *Endpoint Protection*. Kontrollerar att Microsoft Defender Antivirus är aktivt och uppdaterat och att SCEP-klienten är borttagen.
 
 | Fil | Syfte |
 |---|---|
@@ -44,8 +44,8 @@ $RemoveSCEP       = $true   # endast remediation
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Defender Health` |
-| Publisher | Swedavia |
+| Name | `Defender Health` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-DefenderHealth.ps1` |
 | Remediation script file | `Remediate-DefenderHealth.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -57,9 +57,9 @@ Rekommendation: kör detekteringen ensam mot en pilotgrupp i en vecka innan reme
 
 ## Utdata och logg
 
-Varje rad till Intune börjar med `v1.0.1 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
+Varje rad till Intune börjar med `v1.0.2 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-DefenderHealth.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-DefenderHealth.log`
 
 ## Att tänka på
 
@@ -70,5 +70,6 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-DefenderHealth.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard (`Swedavia\Logs\Intune-DefenderHealth.log`) |
+| 1.0.2 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
+| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard |
 | 1.0.0 | 2026-11-25 | Första versionen |

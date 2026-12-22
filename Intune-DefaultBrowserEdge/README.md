@@ -1,4 +1,4 @@
-# Intune-DefaultBrowserEdge v1.0.0
+# Intune-DefaultBrowserEdge v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -24,7 +24,7 @@ Använd inte båda på samma klient. Intune-policyn har företräde.
 
 | Plats | Värde |
 |---|---|
-| `C:\Program Files\Swedavia\DefaultApps\DefaultAssociations.xml` | Kopplingar till Edge |
+| `C:\Program Files\IntuneRemediations\DefaultApps\DefaultAssociations.xml` | Kopplingar till Edge |
 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\System` | `DefaultAssociationsConfiguration` = sökvägen till XML-filen |
 | `HKLM\SOFTWARE\Policies\Microsoft\Edge` | `DefaultBrowserSettingEnabled` = 1 |
 | `HKLM\SOFTWARE\Policies\Google\Chrome` | `DefaultBrowserSettingEnabled` = 0 (samma som [Intune-ChromeDefaultBrowserPrompt](../Intune-ChromeDefaultBrowserPrompt/)) |
@@ -35,8 +35,8 @@ Använd inte båda på samma klient. Intune-policyn har företräde.
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Default Browser Edge` |
-| Publisher | Swedavia |
+| Name | `Default Browser Edge` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-DefaultBrowserEdge.ps1` |
 | Remediation script file | `Remediate-DefaultBrowserEdge.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -44,7 +44,7 @@ Använd inte båda på samma klient. Intune-policyn har företräde.
 | Run script in 64-bit PowerShell | **Yes** |
 | Assignment | Grupp med klienter, schema **Daily** |
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-DefaultBrowserEdge.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-DefaultBrowserEdge.log`
 
 ## Intune-policy (endast Entra-anslutna)
 
@@ -74,4 +74,5 @@ Custom-profil för Windows 10 and later:
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-12-18 | Första versionen |

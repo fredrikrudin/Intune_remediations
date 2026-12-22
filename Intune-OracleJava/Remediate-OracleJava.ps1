@@ -30,18 +30,19 @@
       0 = all removals succeeded (reboot may be pending, 3010)
       1 = one or more removals failed / manual action needed
 
-    Local log : %ProgramData%\Swedavia\Logs\Intune-OracleJava.log
-    MSI logs  : %ProgramData%\Swedavia\Logs\Intune-OracleJava-msi-<ProductCode>.log
+    Local log : %ProgramData%\IntuneRemediations\Logs\Intune-OracleJava.log
+    MSI logs  : %ProgramData%\IntuneRemediations\Logs\Intune-OracleJava-msi-<ProductCode>.log
 
 .NOTES
     Name      : Remediate-OracleJava.ps1
     Package   : Intune-OracleJava
-    Version   : 1.1.0
+    Version   : 1.1.1
     Date      : 2026-12-03
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.1.1  2026-12-22  Company name removed: neutral names and paths.
       1.1.0  2026-12-03  First version (package 1.1.0).
 #>
 
@@ -49,7 +50,7 @@
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion            = '1.1.0'
+$ScriptVersion            = '1.1.1'
 # Exclusions (regex, '' = none). KEEP IN SYNC with Detect-OracleJava.ps1.
 $ExcludeNamePattern       = ''
 $ExcludePathPattern       = ''
@@ -57,7 +58,7 @@ $StopJavaProcesses        = $true    # Stop Java processes running from the fold
 $RemoveAutoUpdater        = $true    # Also remove "Java Auto Updater"
 $RemoveDiskOnlyCommercial = $false   # Delete unregistered commercial Oracle folders under Program Files\Java
 $MsiTimeoutMinutes        = 15
-$LogDir                   = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir                   = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile                  = Join-Path $LogDir 'Intune-OracleJava.log'
 #endregion
 

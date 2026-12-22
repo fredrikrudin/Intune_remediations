@@ -1,11 +1,11 @@
-# Intune-BrowserFavorites v1.0.0
+# Intune-BrowserFavorites v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
 
-En remediation för Intune som lägger ut standardfavoriter i **Microsoft Edge** och **Google Chrome** för alla användare på klienten. Den använder webbläsarnas egna policyer för hanterade favoriter. Favoriterna visas som en låst mapp (standardnamn *Swedavia*) i favoritfältet. Användarna kan inte ändra eller ta bort mappen, men deras egna favoriter påverkas inte.
+En remediation för Intune som lägger ut standardfavoriter i **Microsoft Edge** och **Google Chrome** för alla användare på klienten. Den använder webbläsarnas egna policyer för hanterade favoriter. Favoriterna visas som en låst mapp (standardnamn *Company*) i favoritfältet. Användarna kan inte ändra eller ta bort mappen, men deras egna favoriter påverkas inte.
 
-> **Obs:** Favoritlistan i v1.0.0 är exempellänkar. Byt ut den mot den riktiga listan innan utrullning.
+> **Obs:** Favoritlistan i v1.0.1 är exempellänkar. Byt ut den mot den riktiga listan innan utrullning.
 
 | Fil | Syfte |
 |---|---|
@@ -26,9 +26,9 @@ En remediation för Intune som lägger ut standardfavoriter i **Microsoft Edge**
 Redigera regionen **Configuration** överst i skripten:
 
 ```powershell
-$FolderName = 'Swedavia'
+$FolderName = 'Company'
 $Favorites  = @(
-    [ordered]@{ name = 'Swedavia'; url = 'https://www.swedavia.se' }
+    [ordered]@{ name = 'Intranet'; url = 'https://intranet.example.com' }
     [ordered]@{ name = 'Tools'; children = @(
         [ordered]@{ name = 'My Apps'; url = 'https://myapps.microsoft.com' }
     )}
@@ -48,8 +48,8 @@ $ShowFavoritesBar = $true
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Browser Favorites` |
-| Publisher | Swedavia |
+| Name | `Browser Favorites` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-BrowserFavorites.ps1` |
 | Remediation script file | `Remediate-BrowserFavorites.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -64,7 +64,7 @@ $ShowFavoritesBar = $true
 3. Kontrollera att `ManagedFavorites` och `ManagedBookmarks` har status **OK**.
 4. Mappen syns i favoritfältet direkt eller efter nästa policyuppdatering (cirka 15 min) eller omstart av webbläsaren.
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-BrowserFavorites.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-BrowserFavorites.log`
 
 ## Begränsningar
 
@@ -77,4 +77,5 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-BrowserFavorites.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-11-25 | Första versionen (exempellänkar) |

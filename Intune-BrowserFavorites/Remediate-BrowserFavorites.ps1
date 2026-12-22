@@ -23,11 +23,12 @@
 
 .NOTES
     Script    : Remediate-BrowserFavorites.ps1
-    Version   : 1.0.0
+    Version   : 1.0.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.0.1  2026-12-22  Company name removed: neutral names and paths.
       1.0.0  2026-11-25  First version.
 #>
 
@@ -35,11 +36,11 @@
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion    = '1.0.0'
+$ScriptVersion    = '1.0.1'
 # Favorites. KEEP IN SYNC with Detect-BrowserFavorites.ps1.
-$FolderName       = 'Swedavia'     # Folder shown on the favorites/bookmarks bar
+$FolderName       = 'Company'     # Folder shown on the favorites/bookmarks bar
 $Favorites        = @(
-    [ordered]@{ name = 'Swedavia';       url = 'https://www.swedavia.se' }
+    [ordered]@{ name = 'Intranet';       url = 'https://intranet.example.com' }
     [ordered]@{ name = 'Microsoft 365';  url = 'https://www.office.com' }
     [ordered]@{ name = 'Company Portal'; url = 'https://portal.manage.microsoft.com' }
     [ordered]@{ name = 'Tools'; children = @(
@@ -48,7 +49,7 @@ $Favorites        = @(
     )}
 )
 $ShowFavoritesBar = $true          # Also force the favorites/bookmarks bar on
-$LogDir           = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir           = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile          = Join-Path $LogDir 'Intune-BrowserFavorites.log'
 #endregion
 

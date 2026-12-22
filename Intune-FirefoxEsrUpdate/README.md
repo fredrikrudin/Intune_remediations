@@ -1,4 +1,4 @@
-# Intune-FirefoxEsrUpdate v1.0.0
+# Intune-FirefoxEsrUpdate v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -47,7 +47,7 @@ msiexec /i FirefoxEsrSetup.msi /qn /norestart INSTALL_DIRECTORY_PATH="<befintlig
 
 `REMOVE_DISTRIBUTION_DIR=false` behövs, annars tar installationen bort mappen `distribution` (med t.ex. `policies.json`). Exit-koderna 0, 1641 och 3010 räknas som lyckade. Eftersom Mozillas MSI bara är ett skal runt EXE-installationen och kan svara "lyckad" även när installationen misslyckats, kontrolleras versionen på `firefox.exe` efteråt.
 
-**När Firefox är igång.** Firefox kan inte, som Chrome, lägga en uppdatering åt sidan och byta vid omstart. Installeras den över en körande Firefox blir filer kvar tills omstart av datorn. Därför stängs Firefox **inte**, utan uppdateringen skjuts upp (`DEFERRED`) och installeras vid en senare körning när Firefox är stängt. Inloggade användare får en Windows-notis från **Swedavia IT**, högst en gång per dygn (`$ToastIntervalHours`):
+**När Firefox är igång.** Firefox kan inte, som Chrome, lägga en uppdatering åt sidan och byta vid omstart. Installeras den över en körande Firefox blir filer kvar tills omstart av datorn. Därför stängs Firefox **inte**, utan uppdateringen skjuts upp (`DEFERRED`) och installeras vid en senare körning när Firefox är stängt. Inloggade användare får en Windows-notis från **IT Support**, högst en gång per dygn (`$ToastIntervalHours`):
 
 > **Firefox ESR behöver uppdateras**
 > Stäng Firefox när du har möjlighet, så installeras uppdateringen automatiskt.
@@ -55,7 +55,7 @@ msiexec /i FirefoxEsrSetup.msi /qn /norestart INSTALL_DIRECTORY_PATH="<befintlig
 
 Med `$CloseRunningFx = $true` stängs Firefox i stället direkt (utan att fråga) och användaren får efteråt notisen *Firefox ESR har uppdaterats – Firefox stängdes för att installera en säkerhetsuppdatering. Du kan starta Firefox igen.*
 
-Notisen visas på samma sätt som i Intune-ChromeUpdate: avsändarnamnet registreras i `HKLM\SOFTWARE\Classes\AppUserModelId\Swedavia.IT`, `Show-FirefoxEsrUpdateToast.ps1` skrivs till `C:\Program Files\Swedavia\FirefoxEsrUpdate` och körs en gång som inloggad användare via en tillfällig schemalagd aktivitet (`Swedavia-FirefoxEsrUpdate-Toast`) som tas bort efteråt. Tidpunkten för senaste påminnelse sparas i `HKLM\SOFTWARE\Swedavia\Intune-FirefoxEsrUpdate` (`LastDeferToast`).
+Notisen visas på samma sätt som i Intune-ChromeUpdate: avsändarnamnet registreras i `HKLM\SOFTWARE\Classes\AppUserModelId\IT.Support`, `Show-FirefoxEsrUpdateToast.ps1` skrivs till `C:\Program Files\IntuneRemediations\FirefoxEsrUpdate` och körs en gång som inloggad användare via en tillfällig schemalagd aktivitet (`IntuneRemediations-FirefoxEsrUpdate-Toast`) som tas bort efteråt. Tidpunkten för senaste påminnelse sparas i `HKLM\SOFTWARE\IntuneRemediations\Intune-FirefoxEsrUpdate` (`LastDeferToast`).
 
 ## Konfiguration
 
@@ -68,7 +68,7 @@ Notisen visas på samma sätt som i Intune-ChromeUpdate: avsändarnamnet registr
 | `$NotifyUser` | Remediate | `$true` | Visa notiser |
 | `$ToastIntervalHours` | Remediate | `24` | Minsta tid mellan två "stäng Firefox"-notiser |
 | `$ToastDeferTitle`, `$ToastDeferText`, `$ToastClosedTitle`, `$ToastClosedText`, `$ToastButton` | Remediate | se ovan | Notisernas text. Skriptet är ren ASCII, så å/ä/ö skrivs som `[char]`-koder (`$aa` = å, `$ae` = ä, `$oe` = ö). |
-| `$ToastAppName` | Remediate | `Swedavia IT` | Avsändarnamnet i notisen |
+| `$ToastAppName` | Remediate | `IT Support` | Avsändarnamnet i notisen |
 
 ## Skapa remediation i Intune
 
@@ -76,8 +76,8 @@ Notisen visas på samma sätt som i Intune-ChromeUpdate: avsändarnamnet registr
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Update Firefox ESR` |
-| Publisher | Swedavia |
+| Name | `Update Firefox ESR` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-FirefoxEsrUpdate.ps1` |
 | Remediation script file | `Remediate-FirefoxEsrUpdate.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -88,8 +88,8 @@ Notisen visas på samma sätt som i Intune-ChromeUpdate: avsändarnamnet registr
 Ett tätare schema än Daily gör att uppdateringen hinner installeras när användaren väl har stängt Firefox. Notisen begränsas ändå till en per dygn.
 
 Loggar:
-- `C:\ProgramData\Swedavia\Logs\Intune-FirefoxEsrUpdate.log`
-- `C:\ProgramData\Swedavia\Logs\Intune-FirefoxEsrUpdate-msi.log`
+- `C:\ProgramData\IntuneRemediations\Logs\Intune-FirefoxEsrUpdate.log`
+- `C:\ProgramData\IntuneRemediations\Logs\Intune-FirefoxEsrUpdate-msi.log`
 
 ## Begränsningar
 
@@ -108,4 +108,5 @@ Loggar:
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-12-17 | Första versionen |

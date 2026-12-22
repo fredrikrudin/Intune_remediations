@@ -3,10 +3,10 @@
   Free to use - no guarantees given
   Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
-  Package   : SWE-REM-06  BitLocker Recovery Key Escrow to Entra ID
+  Package   : REM-06  BitLocker Recovery Key Escrow to Entra ID
   Script    : Detect-BitLockerEntraEscrow.ps1
   Type      : Detection
-  Version   : 1.0.1
+  Version   : 1.0.2
   Date      : 2026-11-25
   Run as    : SYSTEM | 64-bit PowerShell: Yes | Signature check: per tenant policy
 -------------------------------------------------------------------------------
@@ -19,7 +19,7 @@
   2. For each volume:
        - Flags it if there is no RecoveryPassword protector.
        - For each RecoveryPassword protector, treats it as escrowed if EITHER
-           a) the Swedavia marker HKLM\SOFTWARE\Swedavia\IntuneRemediations\
+           a) the marker HKLM\SOFTWARE\IntuneRemediations\
               BitLockerEscrow\<ProtectorId> exists (written by the
               remediation after a successful BackupToAAD), OR
            b) a BitLocker event 845 ("backed up successfully to Azure AD")
@@ -31,19 +31,20 @@
 -------------------------------------------------------------------------------
   CHANGELOG
   1.0.0  2026-11-25  Initial release.
-  1.0.1  2026-12-03  Log path aligned with repo convention (Swedavia\Logs\<Folder>.log).
+  1.0.1  2026-12-03  Log path aligned with repo convention.
+  1.0.2  2026-12-22  Company name removed: neutral names and paths.
 ===============================================================================
 #>
 
 $ScriptName    = 'Detect-BitLockerEntraEscrow'
-$ScriptVersion = '1.0.1'
+$ScriptVersion = '1.0.2'
 
 # ---- Configuration ----------------------------------------------------------
 $IncludeDataVolumes = $true
-$MarkerKey          = 'HKLM:\SOFTWARE\Swedavia\IntuneRemediations\BitLockerEscrow'
+$MarkerKey          = 'HKLM:\SOFTWARE\IntuneRemediations\BitLockerEscrow'
 # -----------------------------------------------------------------------------
 
-$LogDir = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 function Write-Log {
     param([string]$Message)
     try {

@@ -3,10 +3,10 @@
   Free to use - no guarantees given
   Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
-  Package   : SWE-REM-08  Reboot / Uptime Notification
+  Package   : REM-08  Reboot / Uptime Notification
   Script    : Detect-RebootRequired.ps1
   Type      : Detection
-  Version   : 1.0.1
+  Version   : 1.0.2
   Date      : 2026-11-25
   Run as    : LOGGED-ON USER (required so the remediation can show a toast)
               | 64-bit PowerShell: Yes
@@ -26,19 +26,20 @@
 -------------------------------------------------------------------------------
   CHANGELOG
   1.0.0  2026-11-25  Initial release.
-  1.0.1  2026-12-03  Log path aligned with repo convention (Swedavia\Logs\<Folder>.log).
+  1.0.1  2026-12-03  Log path aligned with repo convention.
+  1.0.2  2026-12-22  Company name removed: neutral names and paths.
 ===============================================================================
 #>
 
 $ScriptName    = 'Detect-RebootRequired'
-$ScriptVersion = '1.0.1'
+$ScriptVersion = '1.0.2'
 
 # ---- Configuration ----------------------------------------------------------
 $MaxUptimeDays        = 7
 $IncludePendingReboot = $true
 # -----------------------------------------------------------------------------
 
-$LogDir = Join-Path $env:TEMP 'Swedavia\Logs'
+$LogDir = Join-Path $env:TEMP 'IntuneRemediations\Logs'
 function Write-Log {
     param([string]$Message)
     try {

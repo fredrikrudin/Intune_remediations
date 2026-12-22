@@ -5,17 +5,18 @@
     Free to use - no guarantees given
     Source: https://github.com/fredrikrudin/Intune_remediations
     Name:     Detect-DefaultBrowserEdge.ps1
-    Version:  1.0.0
+    Version:  1.0.1
     Context:  SYSTEM, 64-bit PowerShell
     Exit 0 = compliant, Exit 1 = run remediation
 
     Changelog:
+      1.0.1  2026-12-22  Company name removed: neutral names and paths.
       1.0.0  2026-12-18  First version.
 #>
 
 #region ---- Logging ------------------------------------------------------------
-$ScriptVersion = '1.0.0'
-$LogDir        = Join-Path $env:ProgramData 'Swedavia\Logs'
+$ScriptVersion = '1.0.1'
+$LogDir        = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile       = Join-Path $LogDir 'Intune-DefaultBrowserEdge.log'
 
 function Write-Result {
@@ -37,7 +38,7 @@ function Write-Result {
 $ErrorActionPreference = 'Stop'
 
 # --- Keep this block identical in both scripts ---
-$XmlPath = Join-Path $env:ProgramFiles 'Swedavia\DefaultApps\DefaultAssociations.xml'
+$XmlPath = Join-Path $env:ProgramFiles 'IntuneRemediations\DefaultApps\DefaultAssociations.xml'
 $Xml = @'
 <?xml version="1.0" encoding="UTF-8"?>
 <DefaultAssociations>

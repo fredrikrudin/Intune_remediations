@@ -3,10 +3,10 @@
   Free to use - no guarantees given
   Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
-  Package   : SWE-REM-07  Microsoft 365 Apps (Click-to-Run) Update Health
+  Package   : REM-07  Microsoft 365 Apps (Click-to-Run) Update Health
   Script    : Remediate-OfficeC2RUpdateHealth.ps1
   Type      : Remediation
-  Version   : 1.0.1
+  Version   : 1.0.2
   Date      : 2026-11-25
   Run as    : SYSTEM | 64-bit PowerShell: Yes | Signature check: per tenant policy
 -------------------------------------------------------------------------------
@@ -26,12 +26,13 @@
 -------------------------------------------------------------------------------
   CHANGELOG
   1.0.0  2026-11-25  Initial release.
-  1.0.1  2026-12-03  Log path aligned with repo convention (Swedavia\Logs\<Folder>.log).
+  1.0.1  2026-12-03  Log path aligned with repo convention.
+  1.0.2  2026-12-22  Company name removed: neutral names and paths.
 ===============================================================================
 #>
 
 $ScriptName    = 'Remediate-OfficeC2RUpdateHealth'
-$ScriptVersion = '1.0.1'
+$ScriptVersion = '1.0.2'
 
 # ---- Configuration (keep in sync with detection) ----------------------------
 $CheckOfficeMgmtCOM = $true
@@ -41,7 +42,7 @@ $DesiredChannel     = ''      # e.g. 'MonthlyEnterprise'. Empty = no channel cha
 $PolKey = 'HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate'
 $C2RExe = Join-Path $env:CommonProgramFiles 'Microsoft Shared\ClickToRun\OfficeC2RClient.exe'
 
-$LogDir = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 function Write-Log {
     param([string]$Message)
     try {

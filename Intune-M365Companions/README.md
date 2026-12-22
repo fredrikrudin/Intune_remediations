@@ -1,4 +1,4 @@
-# Intune-M365Companions v1.0.0
+# Intune-M365Companions v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -21,8 +21,8 @@ En remediation för Intune som tar bort Microsoft 365 Companion-apparna (People,
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Remove M365 Companion apps` |
-| Publisher | Swedavia |
+| Name | `Remove M365 Companion apps` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-M365Companions.ps1` |
 | Remediation script file | `Remediate-M365Companions.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -30,7 +30,7 @@ En remediation för Intune som tar bort Microsoft 365 Companion-apparna (People,
 | Run script in 64-bit PowerShell | **Yes** |
 | Assignment | Grupp med klienter, schema **Daily** |
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-M365Companions.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-M365Companions.log`
 
 ## Begränsningar
 
@@ -41,4 +41,5 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-M365Companions.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-12-03 | Första versionen (ersätter tidigare fristående detekteringsskript) |

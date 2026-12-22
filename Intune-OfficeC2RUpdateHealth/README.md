@@ -1,9 +1,9 @@
-# Intune-OfficeC2RUpdateHealth v1.0.1
+# Intune-OfficeC2RUpdateHealth v1.0.2
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
 
-`SWE-REM-07` – Microsoft 365 Apps Update Health. Stöd för flytten av arbetsbelastningen *Office Click-to-Run apps*. ConfigMgr sätter `OfficeMgmtCOM = 1`, vilket gör att Office väntar på uppdateringar från ConfigMgr och blockerar uppdateringar från CDN/Intune.
+`REM-07` – Microsoft 365 Apps Update Health. Stöd för flytten av arbetsbelastningen *Office Click-to-Run apps*. ConfigMgr sätter `OfficeMgmtCOM = 1`, vilket gör att Office väntar på uppdateringar från ConfigMgr och blockerar uppdateringar från CDN/Intune.
 
 | Fil | Syfte |
 |---|---|
@@ -38,8 +38,8 @@ $DesiredChannel     = ''   # t.ex. 'MonthlyEnterprise'. Tom = endast rapport
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Microsoft 365 Apps Update Health` |
-| Publisher | Swedavia |
+| Name | `Microsoft 365 Apps Update Health` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-OfficeC2RUpdateHealth.ps1` |
 | Remediation script file | `Remediate-OfficeC2RUpdateHealth.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -51,9 +51,9 @@ Rekommendation: kör detekteringen ensam mot en pilotgrupp i en vecka innan reme
 
 ## Utdata och logg
 
-Varje rad till Intune börjar med `v1.0.1 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
+Varje rad till Intune börjar med `v1.0.2 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-OfficeC2RUpdateHealth.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-OfficeC2RUpdateHealth.log`
 
 ## Att tänka på
 
@@ -65,5 +65,6 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-OfficeC2RUpdateHealth.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard (`Swedavia\Logs\Intune-OfficeC2RUpdateHealth.log`) |
+| 1.0.2 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
+| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard |
 | 1.0.0 | 2026-11-25 | Första versionen |

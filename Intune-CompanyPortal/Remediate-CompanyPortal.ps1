@@ -7,7 +7,7 @@
     Source: https://github.com/fredrikrudin/Intune_remediations
 
     Installs the Intune Company Portal (Microsoft.CompanyPortal) as SYSTEM
-    without winget (winget is blocked in the Swedavia environment).
+    without winget (for environments where winget is blocked).
 
     Method A (preferred, used when $OfflineSource is set):
       Provisions the offline Company Portal package and its dependencies for
@@ -27,11 +27,12 @@
 
 .NOTES
     Script    : Remediate-CompanyPortal.ps1
-    Version   : 1.0.0
+    Version   : 1.0.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.0.1  2026-12-22  Company name removed: neutral names and paths.
       1.0.0  2026-12-17  First version.
 #>
 
@@ -39,7 +40,7 @@
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion      = '1.0.0'
+$ScriptVersion      = '1.0.1'
 # Folder (local/UNC) or HTTPS URL to a .zip with the offline package files.
 # Empty = skip Method A.
 #   UNC  : SYSTEM uses the computer account - give "Domain Computers" read access.
@@ -54,7 +55,7 @@ $PackageName        = 'Microsoft.CompanyPortal'
 $PackageFamilyName  = 'Microsoft.CompanyPortal_8wekyb3d8bbwe'
 $StoreId            = '9WZDNCRFJ3PZ'
 $StoreSkuId         = '0016'
-$LogDir             = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir             = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile            = Join-Path $LogDir 'Intune-CompanyPortal.log'
 #endregion
 

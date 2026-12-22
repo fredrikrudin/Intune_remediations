@@ -25,11 +25,12 @@
 
 .NOTES
     Script    : Remediate-FirefoxEsrUpdate.ps1
-    Version   : 1.0.0
+    Version   : 1.0.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.0.1  2026-12-22  Company name removed: neutral names and paths.
       1.0.0  2026-12-17  First version.
 #>
 
@@ -38,7 +39,7 @@ param()
 
 #region ---- Configuration ----------------------------------------------------
 # Must be identical in Detect and Remediate
-$ScriptVersion     = '1.0.0'
+$ScriptVersion     = '1.0.1'
 $AllowMajorUpgrade = $false
 $ApiUrl            = 'https://product-details.mozilla.org/1.0/firefox_versions.json'
 
@@ -52,8 +53,8 @@ $MsiProperties     = 'REMOVE_DISTRIBUTION_DIR=false DESKTOP_SHORTCUT=false TASKB
 # Notifications to the logged-on user
 $NotifyUser         = $true
 $ToastIntervalHours = 24        # at most one "please close Firefox" toast per interval
-$ToastAppId         = 'Swedavia.IT'
-$ToastAppName       = 'Swedavia IT'
+$ToastAppId         = 'IT.Support'
+$ToastAppName       = 'IT Support'
 # Swedish characters written as [char] codes so the script stays plain ASCII
 $aa = [char]0x00E5   # a with ring
 $ae = [char]0x00E4   # a with diaeresis
@@ -64,14 +65,14 @@ $ToastClosedTitle  = 'Firefox ESR har uppdaterats'
 $ToastClosedText   = "Firefox st${ae}ngdes f${oe}r att installera en s${ae}kerhetsuppdatering. Du kan starta Firefox igen."
 $ToastButton       = 'OK'
 
-$WorkDir       = Join-Path $env:ProgramFiles 'Swedavia\FirefoxEsrUpdate'   # only admins can write here
-$StateKey      = 'HKLM:\SOFTWARE\Swedavia\Intune-FirefoxEsrUpdate'
-$LogDir        = Join-Path $env:ProgramData 'Swedavia\Logs'
+$WorkDir       = Join-Path $env:ProgramFiles 'IntuneRemediations\FirefoxEsrUpdate'   # only admins can write here
+$StateKey      = 'HKLM:\SOFTWARE\IntuneRemediations\Intune-FirefoxEsrUpdate'
+$LogDir        = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile       = Join-Path $LogDir 'Intune-FirefoxEsrUpdate.log'
 $MsiLog        = Join-Path $LogDir 'Intune-FirefoxEsrUpdate-msi.log'
 $MsiPath       = Join-Path $WorkDir 'FirefoxEsrSetup.msi'
 $ToastScript   = Join-Path $WorkDir 'Show-FirefoxEsrUpdateToast.ps1'
-$TaskName      = 'Swedavia-FirefoxEsrUpdate-Toast'
+$TaskName      = 'IntuneRemediations-FirefoxEsrUpdate-Toast'
 #endregion
 
 $ErrorActionPreference = 'Stop'
@@ -210,7 +211,7 @@ function Get-MsiUrl {
 function Show-UserToast {
     <#
         SYSTEM can't show notifications in a user's session directly, so this:
-        1. registers the sender name "Swedavia IT" (AppUserModelId, machine-wide)
+        1. registers the sender name "IT Support" (AppUserModelId, machine-wide)
         2. writes a small toast script to the admin-only working folder
         3. runs it once via a temporary scheduled task as the logged-on user(s)
         4. removes the task again

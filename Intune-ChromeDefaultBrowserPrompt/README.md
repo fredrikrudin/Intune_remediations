@@ -1,4 +1,4 @@
-# Intune-ChromeDefaultBrowserPrompt v1.0.0
+# Intune-ChromeDefaultBrowserPrompt v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -16,8 +16,8 @@ En remediation för Intune som hindrar **Google Chrome** från att kontrollera o
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Chrome Default Browser Prompt` |
-| Publisher | Swedavia |
+| Name | `Chrome Default Browser Prompt` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-ChromeDefaultBrowserPrompt.ps1` |
 | Remediation script file | `Remediate-ChromeDefaultBrowserPrompt.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -25,7 +25,7 @@ En remediation för Intune som hindrar **Google Chrome** från att kontrollera o
 | Run script in 64-bit PowerShell | **Yes** |
 | Assignment | Grupp med klienter, schema **Daily** |
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-ChromeDefaultBrowserPrompt.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-ChromeDefaultBrowserPrompt.log`
 
 ## Verifiera
 
@@ -41,4 +41,5 @@ Starta om Chrome och öppna `chrome://policy`. `DefaultBrowserSettingEnabled` sk
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-12-18 | Första versionen |

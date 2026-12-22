@@ -29,11 +29,12 @@
 
 .NOTES
     Script    : Detect-FirefoxEsrUpdate.ps1
-    Version   : 1.0.0
+    Version   : 1.0.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.0.1  2026-12-22  Company name removed: neutral names and paths.
       1.0.0  2026-12-17  First version.
 #>
 
@@ -42,10 +43,10 @@ param()
 
 #region ---- Configuration ----------------------------------------------------
 # Must be identical in Detect and Remediate
-$ScriptVersion     = '1.0.0'
+$ScriptVersion     = '1.0.1'
 $AllowMajorUpgrade = $false
 $ApiUrl            = 'https://product-details.mozilla.org/1.0/firefox_versions.json'
-$LogDir            = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir            = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile           = Join-Path $LogDir 'Intune-FirefoxEsrUpdate.log'
 #endregion
 

@@ -1,4 +1,4 @@
-# Intune-NewOutlook v1.0.0
+# Intune-NewOutlook v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -22,8 +22,8 @@ En remediation för Intune som tar bort nya Outlook för Windows (`Microsoft.Out
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Remove New Outlook` |
-| Publisher | Swedavia |
+| Name | `Remove New Outlook` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-NewOutlook.ps1` |
 | Remediation script file | `Remediate-NewOutlook.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -31,7 +31,7 @@ En remediation för Intune som tar bort nya Outlook för Windows (`Microsoft.Out
 | Run script in 64-bit PowerShell | **Yes** |
 | Assignment | Grupp med klienter, schema **Daily** |
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-NewOutlook.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-NewOutlook.log`
 
 ## Begränsningar
 
@@ -43,4 +43,5 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-NewOutlook.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-12-03 | Första versionen |

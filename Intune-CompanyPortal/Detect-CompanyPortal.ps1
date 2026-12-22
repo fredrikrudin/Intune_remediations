@@ -17,11 +17,12 @@
 
 .NOTES
     Script    : Detect-CompanyPortal.ps1
-    Version   : 1.0.0
+    Version   : 1.0.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.0.1  2026-12-22  Company name removed: neutral names and paths.
       1.0.0  2026-12-17  First version.
 #>
 
@@ -29,13 +30,13 @@
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion      = '1.0.0'
+$ScriptVersion      = '1.0.1'
 $PackageName        = 'Microsoft.CompanyPortal'
 # $true  = only a provisioned package (all users) counts as compliant
 # $false = installed for at least one user is also compliant
 # MUST be identical in Remediate-CompanyPortal.ps1
 $RequireProvisioned = $false
-$LogDir             = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir             = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile            = Join-Path $LogDir 'Intune-CompanyPortal.log'
 #endregion
 

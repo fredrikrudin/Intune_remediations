@@ -23,11 +23,12 @@
 
 .NOTES
     Script    : Remediate-ChromeUpdate.ps1
-    Version   : 1.1.0
+    Version   : 1.1.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.1.1  2026-12-22  Company name removed: neutral names and paths.
       1.1.0  2026-12-17  Toast notification to logged-on user(s) when a Chrome
                          restart is needed. Working folder moved to Program Files
                          (admin-only write).
@@ -38,27 +39,27 @@
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion = '1.1.0'
+$ScriptVersion = '1.1.1'
 $ApiUrl        = 'https://versionhistory.googleapis.com/v1/chrome/platforms/win64/channels/stable/versions/all/releases?filter=endtime=none'
 $MsiUrl        = 'https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi'
 
 # Notification to the logged-on user when Chrome must be restarted
 $NotifyUser    = $true
-$ToastAppId    = 'Swedavia.IT'
-$ToastAppName  = 'Swedavia IT'
+$ToastAppId    = 'IT.Support'
+$ToastAppName  = 'IT Support'
 # Swedish characters written as [char] codes so the script stays plain ASCII
 $oe = [char]0x00F6   # o with diaeresis
 $ToastTitle    = 'Google Chrome har uppdaterats'
 $ToastText     = "Starta om Chrome f${oe}r att slutf${oe}ra uppdateringen. Dina flikar ${oe}ppnas igen automatiskt."
 $ToastButton   = 'OK'
 
-$WorkDir       = Join-Path $env:ProgramFiles 'Swedavia\ChromeUpdate'   # only admins can write here
-$LogDir        = Join-Path $env:ProgramData 'Swedavia\Logs'
+$WorkDir       = Join-Path $env:ProgramFiles 'IntuneRemediations\ChromeUpdate'   # only admins can write here
+$LogDir        = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile       = Join-Path $LogDir 'Intune-ChromeUpdate.log'
 $MsiLog        = Join-Path $LogDir 'Intune-ChromeUpdate-msi.log'
 $MsiPath       = Join-Path $WorkDir 'googlechromestandaloneenterprise64.msi'
 $ToastScript   = Join-Path $WorkDir 'Show-ChromeUpdateToast.ps1'
-$TaskName      = 'Swedavia-ChromeUpdate-Toast'
+$TaskName      = 'IntuneRemediations-ChromeUpdate-Toast'
 #endregion
 
 $ErrorActionPreference = 'Stop'
@@ -109,7 +110,7 @@ function Get-LatestChromeVersion {
 function Show-UserToast {
     <#
         SYSTEM can't show notifications in a user's session directly, so this:
-        1. registers the sender name "Swedavia IT" (AppUserModelId, machine-wide)
+        1. registers the sender name "IT Support" (AppUserModelId, machine-wide)
         2. writes a small toast script to the admin-only working folder
         3. runs it once via a temporary scheduled task as the logged-on user(s)
         4. removes the task again

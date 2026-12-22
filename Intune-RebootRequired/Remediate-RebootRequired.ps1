@@ -3,16 +3,16 @@
   Free to use - no guarantees given
   Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
-  Package   : SWE-REM-08  Reboot / Uptime Notification
+  Package   : REM-08  Reboot / Uptime Notification
   Script    : Remediate-RebootRequired.ps1
   Type      : Remediation
-  Version   : 1.0.1
+  Version   : 1.0.2
   Date      : 2026-11-25
   Run as    : LOGGED-ON USER | 64-bit PowerShell: Yes
 -------------------------------------------------------------------------------
   LOGIC SUMMARY
   1. Builds a Windows toast notification ("reminder" scenario, so it stays on
-     screen until dismissed) with the configurable Swedavia IT title and text.
+     screen until dismissed) with the configurable IT Support title and text.
      The text is XML-escaped.
   2. Shows it through the Windows.UI.Notifications runtime, using the built-in
      Windows PowerShell AppUserModelID, so no app registration is needed.
@@ -24,21 +24,22 @@
 -------------------------------------------------------------------------------
   CHANGELOG
   1.0.0  2026-11-25  Initial release.
-  1.0.1  2026-12-03  Log path aligned with repo convention (Swedavia\Logs\<Folder>.log).
+  1.0.1  2026-12-03  Log path aligned with repo convention.
+  1.0.2  2026-12-22  Company name removed: neutral names and paths.
 ===============================================================================
 #>
 
 $ScriptName    = 'Remediate-RebootRequired'
-$ScriptVersion = '1.0.1'
+$ScriptVersion = '1.0.2'
 
 # ---- Configuration ----------------------------------------------------------
-$ToastTitle  = 'Swedavia IT: Please restart your computer'
+$ToastTitle  = 'IT Support: Please restart your computer'
 $ToastBody   = 'Your computer has not been restarted for a while or has updates waiting. Save your work and choose Start > Power > Restart at a convenient time today.'
 $ButtonText  = 'OK'
 $AppId       = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
 # -----------------------------------------------------------------------------
 
-$LogDir = Join-Path $env:TEMP 'Swedavia\Logs'
+$LogDir = Join-Path $env:TEMP 'IntuneRemediations\Logs'
 function Write-Log {
     param([string]$Message)
     try {

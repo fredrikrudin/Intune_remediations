@@ -1,9 +1,9 @@
-# Intune-TimeSyncHealth v1.0.1
+# Intune-TimeSyncHealth v1.0.2
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
 
-`SWE-REM-11` – Time Sync Health. Klockavvikelse slår ut Kerberos (5 minuters tolerans), validering av Entra-token och certifikatkontroller.
+`REM-11` – Time Sync Health. Klockavvikelse slår ut Kerberos (5 minuters tolerans), validering av Entra-token och certifikatkontroller.
 
 | Fil | Syfte |
 |---|---|
@@ -38,8 +38,8 @@ $NonDomainPeers = 'time.windows.com,0x9'   # remediation
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Time Sync Health` |
-| Publisher | Swedavia |
+| Name | `Time Sync Health` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-TimeSyncHealth.ps1` |
 | Remediation script file | `Remediate-TimeSyncHealth.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -51,13 +51,13 @@ Rekommendation: kör detekteringen ensam mot en pilotgrupp i en vecka innan reme
 
 ## Utdata och logg
 
-Varje rad till Intune börjar med `v1.0.1 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
+Varje rad till Intune börjar med `v1.0.2 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-TimeSyncHealth.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-TimeSyncHealth.log`
 
 ## Att tänka på
 
-- Byt `time.windows.com` mot Swedavias NTP-källa om en sådan används.
+- Byt `time.windows.com` mot en intern NTP-källa om en sådan används.
 - En GPO som styr NTP har företräde framför `w32tm /config`.
 - Skripten är inte testade på klient ännu.
 
@@ -65,5 +65,6 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-TimeSyncHealth.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard (`Swedavia\Logs\Intune-TimeSyncHealth.log`) |
+| 1.0.2 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
+| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard |
 | 1.0.0 | 2026-11-25 | Första versionen |

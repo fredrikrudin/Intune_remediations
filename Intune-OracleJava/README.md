@@ -1,4 +1,4 @@
-# Intune-OracleJava v1.1.0
+# Intune-OracleJava v1.1.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -68,8 +68,8 @@ Om `$RemoveDiskOnlyCommercial` är avstängt eller `$DeepScan` är påslaget kan
 Intune sparar högst 2048 tecken. Om outputen är längre kortas den och slutar med `...`.
 
 Skriptet skriver också lokalt på klienten:
-- `C:\ProgramData\Swedavia\Logs\Intune-OracleJava.log`, som roteras vid 1 MB
-- `C:\ProgramData\Swedavia\Logs\Intune-OracleJava.json`, med det senaste resultatet i strukturerad form
+- `C:\ProgramData\IntuneRemediations\Logs\Intune-OracleJava.log`, som roteras vid 1 MB
+- `C:\ProgramData\IntuneRemediations\Logs\Intune-OracleJava.json`, med det senaste resultatet i strukturerad form
 
 ## Skapa remediation i Intune
 
@@ -77,8 +77,8 @@ Skriptet skriver också lokalt på klienten:
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Detect Oracle Java` (rapportskriptet använder namnet) |
-| Publisher | Swedavia |
+| Name | `Detect Oracle Java` (rapportskriptet använder namnet) |
+| Publisher | Er organisation |
 | Detection script file | `Detect-OracleJava.ps1` |
 | Remediation script file | `Remediate-OracleJava.ps1` (eller tomt för ren inventering) |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -101,7 +101,7 @@ Skriptet skriver också lokalt på klienten:
 
 ```powershell
 Install-Module Microsoft.Graph.Authentication -Scope CurrentUser   # en gång
-.\Get-OracleJavaReport.ps1 -RemediationName 'Swedavia - Detect Oracle Java'
+.\Get-OracleJavaReport.ps1 -RemediationName 'Detect Oracle Java'
 .\Get-OracleJavaReport.ps1 -IncludeClean   # tar även med rena klienter och fel
 ```
 
@@ -119,3 +119,4 @@ Kontot behöver behörigheterna `DeviceManagementConfiguration.Read.All` och `De
 |---|---|---|
 | 1.0.0 | 2026-12-03 | Första versionen (bara detektering) |
 | 1.1.0 | 2026-12-03 | Remediate-OracleJava.ps1 (avinstallation) och undantag i båda skripten |
+| 1.1.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |

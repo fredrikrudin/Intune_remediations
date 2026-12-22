@@ -18,12 +18,13 @@
 .NOTES
     Free to use - no guarantees given
     Source: https://github.com/fredrikrudin/Intune_remediations
-    Version   : 1.0.0
+    Version   : 1.0.1
     Date      : 2026-11-25
     Run as    : SYSTEM, 64-bit PowerShell
     Pair with : Remediate-StaleProfiles.ps1 (keep the CONFIG block identical in both)
 
     Change log
+    1.0.1  2026-12-22  Company name removed: neutral names and paths.
     1.0.0  2026-11-25  Initial version
 #>
 

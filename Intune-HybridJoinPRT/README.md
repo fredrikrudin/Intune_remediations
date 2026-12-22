@@ -1,9 +1,9 @@
-# Intune-HybridJoinPRT v1.0.1
+# Intune-HybridJoinPRT v1.0.2
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
 
-`SWE-REM-03` – Hybrid Join / PRT Health. Ger en rapport över klienter och användare som kommer att få problem med SSO eller Conditional Access, innan arbetsbelastningar flyttas. Primary Refresh Token (PRT) är per användare och skriptet körs därför i användarkontext.
+`REM-03` – Hybrid Join / PRT Health. Ger en rapport över klienter och användare som kommer att få problem med SSO eller Conditional Access, innan arbetsbelastningar flyttas. Primary Refresh Token (PRT) är per användare och skriptet körs därför i användarkontext.
 
 > **Endast detektering.** Ladda upp detekteringsskriptet utan remediationsskript.
 
@@ -30,8 +30,8 @@ $RequireDomainJoin = $true   # $false för molnbaserade (Entra joined) klienter
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Hybrid Join / PRT Health` |
-| Publisher | Swedavia |
+| Name | `Hybrid Join / PRT Health` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-HybridJoinPRT.ps1` |
 | Remediation script file | *(ingen)* |
 | Run this script using the logged-on credentials | **Yes** (körs som inloggad användare) |
@@ -43,9 +43,9 @@ Resultatet visas i kolumnen *Pre-remediation detection output* (Device status). 
 
 ## Utdata och logg
 
-Varje rad till Intune börjar med `v1.0.1 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
+Varje rad till Intune börjar med `v1.0.2 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
 
-Logg: `%TEMP%\Swedavia\Logs\Intune-HybridJoinPRT.log`
+Logg: `%TEMP%\IntuneRemediations\Logs\Intune-HybridJoinPRT.log`
 
 ## Att tänka på
 
@@ -57,5 +57,6 @@ Logg: `%TEMP%\Swedavia\Logs\Intune-HybridJoinPRT.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard (`Swedavia\Logs\Intune-HybridJoinPRT.log`) |
+| 1.0.2 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
+| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard |
 | 1.0.0 | 2026-11-25 | Första versionen |

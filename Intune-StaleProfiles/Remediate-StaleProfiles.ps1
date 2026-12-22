@@ -18,13 +18,14 @@
 .NOTES
     Free to use - no guarantees given
     Source: https://github.com/fredrikrudin/Intune_remediations
-    Version   : 1.0.0
+    Version   : 1.0.1
     Date      : 2026-11-25
     Run as    : SYSTEM, 64-bit PowerShell
-    Log       : C:\ProgramData\Swedavia\Logs\Intune-StaleProfiles.log
+    Log       : C:\ProgramData\IntuneRemediations\Logs\Intune-StaleProfiles.log
     Pair with : Detect-StaleProfiles.ps1 (keep the CONFIG block identical in both)
 
     Change log
+    1.0.1  2026-12-22  Company name removed: neutral names and paths.
     1.0.0  2026-11-25  Initial version
 #>
 
@@ -47,7 +48,7 @@ $ErrorActionPreference = 'Stop'
 $ProfileListKey = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList'
 $UsersRoot      = Join-Path $env:SystemDrive 'Users'
 $Cutoff         = (Get-Date).AddDays(-$MaxProfileAgeDays)
-$LogDir         = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir         = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile        = Join-Path $LogDir 'Intune-StaleProfiles.log'
 $Script:Deleted = 0
 $Script:Failed  = 0
@@ -144,7 +145,7 @@ function Test-CapReached {
 #endregion
 
 try {
-    Write-Log "===== Start (v1.0.0) | MaxProfileAge=$MaxProfileAgeDays d | Cutoff=$($Cutoff.ToString('yyyy-MM-dd')) ====="
+    Write-Log "===== Start (v1.0.1) | MaxProfileAge=$MaxProfileAgeDays d | Cutoff=$($Cutoff.ToString('yyyy-MM-dd')) ====="
 
     # ---------- 1. Stale profiles ----------
     $profiles = Get-CimInstance -ClassName Win32_UserProfile |

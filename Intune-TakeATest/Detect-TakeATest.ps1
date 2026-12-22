@@ -19,11 +19,12 @@
 
 .NOTES
     Script    : Detect-TakeATest.ps1
-    Version   : 1.0.0
+    Version   : 1.0.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.0.1  2026-12-22  Company name removed: neutral names and paths.
       1.0.0  2026-12-03  First version.
 #>
 
@@ -31,12 +32,12 @@
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion   = '1.0.0'
+$ScriptVersion   = '1.0.1'
 # KEEP IN SYNC with Remediate-TakeATest.ps1.
 $LaunchURI       = 'https://forms.office.com/your-test-url'  # Test URL
 $TesterAccount   = 'TestAccount'   # Local: 'TestAccount' | Entra: 'AzureAD\user@domain.com' | AD: 'DOMAIN\user'
 $CreateLocalUser = $true           # Local account is created by the remediation if missing
-$LogDir          = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir          = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile         = Join-Path $LogDir 'Intune-TakeATest.log'
 #endregion
 

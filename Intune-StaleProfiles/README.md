@@ -1,4 +1,4 @@
-# Intune-StaleProfiles v1.0.0
+# Intune-StaleProfiles v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -55,8 +55,8 @@ $MaxDeletesPerRun = 25      # säkerhetsspärr per körning
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Stale Profiles Cleanup` |
-| Publisher | Swedavia |
+| Name | `Stale Profiles Cleanup` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-StaleProfiles.ps1` |
 | Remediation script file | `Remediate-StaleProfiles.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -70,7 +70,7 @@ $MaxDeletesPerRun = 25      # säkerhetsspärr per körning
 2. Kör `Remediate-StaleProfiles.ps1` med `$DryRun = $true` och granska loggen.
 3. Sätt `$DryRun = $false`, kör igen och kontrollera att detekteringen därefter är compliant.
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-StaleProfiles.log` (roteras vid 5 MB)
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-StaleProfiles.log` (roteras vid 5 MB)
 
 ## Begränsningar
 
@@ -82,4 +82,5 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-StaleProfiles.log` (roteras vid 5 MB)
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-11-25 | Första versionen |

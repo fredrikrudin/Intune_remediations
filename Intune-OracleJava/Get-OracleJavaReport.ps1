@@ -24,12 +24,12 @@
     Also include devices without Oracle Java and devices with errors.
 
 .EXAMPLE
-    .\Get-OracleJavaReport.ps1 -RemediationName 'Swedavia - Detect Oracle Java'
+    .\Get-OracleJavaReport.ps1 -RemediationName 'Detect Oracle Java'
 
 .NOTES
     Name      : Get-OracleJavaReport.ps1
     Package   : Intune-OracleJava
-    Version   : 1.0.0
+    Version   : 1.0.1
     Date      : 2026-12-03
     License   : Free to use - no guarantees given
 #>
@@ -37,7 +37,7 @@
 #Requires -Modules Microsoft.Graph.Authentication
 [CmdletBinding()]
 param(
-    [string]$RemediationName = 'Swedavia - Detect Oracle Java',
+    [string]$RemediationName = 'Detect Oracle Java',
     [string]$OutFile = (Join-Path (Get-Location) ("OracleJava-Report-{0}.csv" -f (Get-Date -Format 'yyyyMMdd-HHmm'))),
     [switch]$IncludeClean
 )

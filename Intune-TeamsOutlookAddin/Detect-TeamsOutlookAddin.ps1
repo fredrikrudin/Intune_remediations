@@ -7,9 +7,10 @@
     Free to use - no guarantees given
     Source: https://github.com/fredrikrudin/Intune_remediations
     Name:    Detect-TeamsOutlookAddin.ps1
-    Version: 1.1.0
+    Version: 1.1.1
     Date:    2026-12-22
     Changelog:
+      1.1.1  2026-12-22  Company name removed: neutral names and paths.
       1.1.0  2026-12-22  Toast asking the user to restart Outlook.
       1.0.0  2026-12-22  First version.
     Context: Logged-on user, 64-bit PowerShell

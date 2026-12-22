@@ -3,10 +3,10 @@
   Free to use - no guarantees given
   Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
-  Package   : SWE-REM-13  Security Baseline Inventory  (DETECTION ONLY)
+  Package   : REM-13  Security Baseline Inventory  (DETECTION ONLY)
   Script    : Detect-SecurityBaselineInventory.ps1
   Type      : Detection (no remediation script - inventory/report only)
-  Version   : 1.0.1
+  Version   : 1.0.2
   Date      : 2026-11-25
   Run as    : SYSTEM | 64-bit PowerShell: Yes | Signature check: per tenant policy
 -------------------------------------------------------------------------------
@@ -30,19 +30,20 @@
 -------------------------------------------------------------------------------
   CHANGELOG
   1.0.0  2026-11-25  Initial release.
-  1.0.1  2026-12-03  Log path aligned with repo convention (Swedavia\Logs\<Folder>.log).
+  1.0.1  2026-12-03  Log path aligned with repo convention.
+  1.0.2  2026-12-22  Company name removed: neutral names and paths.
 ===============================================================================
 #>
 
 $ScriptName    = 'Detect-SecurityBaselineInventory'
-$ScriptVersion = '1.0.1'
+$ScriptVersion = '1.0.2'
 
 # ---- Configuration ----------------------------------------------------------
 $CheckCA2023    = $true
 $MaxBiosAgeDays = 730   # 0 = do not flag BIOS age
 # -----------------------------------------------------------------------------
 
-$LogDir = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 function Write-Log {
     param([string]$Message)
     try {

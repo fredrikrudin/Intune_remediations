@@ -17,11 +17,12 @@
 
 .NOTES
     Script    : Detect-M365Companions.ps1
-    Version   : 1.0.0
+    Version   : 1.0.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.0.1  2026-12-22  Company name removed: neutral names and paths.
       1.0.0  2026-12-03  First version.
 #>
 
@@ -29,9 +30,9 @@
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion = '1.0.0'
+$ScriptVersion = '1.0.1'
 $PackageName   = 'Microsoft.M365Companions'
-$LogDir        = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir        = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile       = Join-Path $LogDir 'Intune-M365Companions.log'
 #endregion
 

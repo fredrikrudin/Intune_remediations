@@ -1,9 +1,9 @@
-# Intune-CompanyPortal v1.0.0
+# Intune-CompanyPortal v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
 
-En remediation för Intune som ser till att Intune Company Portal (`Microsoft.CompanyPortal`) finns på klienten. Den körs som SYSTEM och installerar **utan winget**, eftersom winget är blockerat i Swedavias miljö.
+En remediation för Intune som ser till att Intune Company Portal (`Microsoft.CompanyPortal`) finns på klienten. Den körs som SYSTEM och installerar **utan winget**, så att den även fungerar där winget är blockerat.
 
 | Fil | Syfte |
 |---|---|
@@ -43,8 +43,8 @@ winget download --id 9WZDNCRFJ3PZ --source msstore --download-directory C:\Temp\
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Install Company Portal` |
-| Publisher | Swedavia |
+| Name | `Install Company Portal` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-CompanyPortal.ps1` |
 | Remediation script file | `Remediate-CompanyPortal.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -52,7 +52,7 @@ winget download --id 9WZDNCRFJ3PZ --source msstore --download-directory C:\Temp\
 | Run script in 64-bit PowerShell | **Yes** |
 | Assignment | Grupp med klienter, schema **Daily** |
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-CompanyPortal.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-CompanyPortal.log`
 
 ## Begränsningar
 
@@ -66,4 +66,5 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-CompanyPortal.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-12-17 | Första versionen |

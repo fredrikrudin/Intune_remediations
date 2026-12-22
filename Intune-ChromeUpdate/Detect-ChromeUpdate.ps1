@@ -22,11 +22,12 @@
 
 .NOTES
     Script    : Detect-ChromeUpdate.ps1
-    Version   : 1.1.0
+    Version   : 1.1.1
     Run as    : SYSTEM, 64-bit PowerShell
     License   : Free to use - no guarantees given
 
     Changelog :
+      1.1.1  2026-12-22  Company name removed: neutral names and paths.
       1.1.0  2026-12-17  Version aligned with remediation script (no logic change).
       1.0.0  2026-12-17  First version.
 #>
@@ -35,9 +36,9 @@
 param()
 
 #region ---- Configuration ----------------------------------------------------
-$ScriptVersion = '1.1.0'
+$ScriptVersion = '1.1.1'
 $ApiUrl        = 'https://versionhistory.googleapis.com/v1/chrome/platforms/win64/channels/stable/versions/all/releases?filter=endtime=none'
-$LogDir        = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir        = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 $LogFile       = Join-Path $LogDir 'Intune-ChromeUpdate.log'
 #endregion
 

@@ -3,17 +3,17 @@
   Free to use - no guarantees given
   Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
-  Package   : SWE-REM-01  WSUS Policy Cleanup
+  Package   : REM-01  WSUS Policy Cleanup
   Script    : Remediate-WSUSPolicyLeftovers.ps1
   Type      : Remediation
-  Version   : 1.0.1
+  Version   : 1.0.2
   Date      : 2026-11-25
   Run as    : SYSTEM | 64-bit PowerShell: Yes | Signature check: per tenant policy
 -------------------------------------------------------------------------------
   LOGIC SUMMARY
   1. Re-evaluates the same leftover list as the detection script.
   2. Exports the current WindowsUpdate policy key to a .reg backup in
-     ProgramData\Swedavia\IntuneRemediations\Backup (rollback option).
+     ProgramData\IntuneRemediations\Backup (rollback option).
   3. Removes every flagged value (only the flagged values, not whole keys).
   4. Restarts the Windows Update service (wuauserv) and triggers a new scan
      via UsoClient so the device picks up WUfB policy from Intune.
@@ -23,12 +23,13 @@
 -------------------------------------------------------------------------------
   CHANGELOG
   1.0.0  2026-11-25  Initial release.
-  1.0.1  2026-12-03  Log path aligned with repo convention (Swedavia\Logs\<Folder>.log).
+  1.0.1  2026-12-03  Log path aligned with repo convention.
+  1.0.2  2026-12-22  Company name removed: neutral names and paths.
 ===============================================================================
 #>
 
 $ScriptName    = 'Remediate-WSUSPolicyLeftovers'
-$ScriptVersion = '1.0.1'
+$ScriptVersion = '1.0.2'
 
 # ---- Configuration (keep in sync with detection) ----------------------------
 $WUKey = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
@@ -47,10 +48,10 @@ $WUValuesOne = @(
     'SetPolicyDrivenUpdateSourceForDriverUpdates','SetPolicyDrivenUpdateSourceForOtherUpdates'
 )
 $AUValuesOne = @('UseWUServer','NoAutoUpdate')
-$BackupDir   = Join-Path $env:ProgramData 'Swedavia\IntuneRemediations\Backup'
+$BackupDir   = Join-Path $env:ProgramData 'IntuneRemediations\Backup'
 # -----------------------------------------------------------------------------
 
-$LogDir = Join-Path $env:ProgramData 'Swedavia\Logs'
+$LogDir = Join-Path $env:ProgramData 'IntuneRemediations\Logs'
 function Write-Log {
     param([string]$Message)
     try {

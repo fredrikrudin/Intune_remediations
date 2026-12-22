@@ -1,4 +1,4 @@
-# Intune-TakeATest v1.0.0
+# Intune-TakeATest v1.0.1
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
@@ -48,8 +48,8 @@ Det lokala kontot skapas **utan lösenord** (som när kontot läggs upp via Inst
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - Take a Test` |
-| Publisher | Swedavia |
+| Name | `Take a Test` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-TakeATest.ps1` |
 | Remediation script file | `Remediate-TakeATest.ps1` |
 | Run this script using the logged-on credentials | **No** (måste köras som SYSTEM) |
@@ -69,7 +69,7 @@ Alternativ: `Remediate-TakeATest.ps1` kan läggas ut ensamt som **Platform scrip
    ```
 3. Logga ut. Testkontot ska synas på inloggningsskärmen, och inloggning ska öppna Take a Test.
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-TakeATest.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-TakeATest.log`
 
 ## Ta bort
 
@@ -89,4 +89,5 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-TakeATest.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.0.1 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
 | 1.0.0 | 2026-12-03 | Första versionen |

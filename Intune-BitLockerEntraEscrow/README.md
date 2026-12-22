@@ -1,9 +1,9 @@
-# Intune-BitLockerEntraEscrow v1.0.1
+# Intune-BitLockerEntraEscrow v1.0.2
 
 **Free to use - no guarantees given**  
 Source: https://github.com/fredrikrudin/Intune_remediations
 
-`SWE-REM-06` – BitLocker Escrow to Entra ID. Klienter som krypterades under MBAM/ConfigMgr har ofta återställningsnyckeln enbart i MBAM eller AD. Den här remediationen ser till att nyckeln också finns i Entra ID/Intune.
+`REM-06` – BitLocker Escrow to Entra ID. Klienter som krypterades under MBAM/ConfigMgr har ofta återställningsnyckeln enbart i MBAM eller AD. Den här remediationen ser till att nyckeln också finns i Entra ID/Intune.
 
 | Fil | Syfte |
 |---|---|
@@ -14,7 +14,7 @@ Source: https://github.com/fredrikrudin/Intune_remediations
 
 - Gäller krypterade OS-volymer och fasta datavolymer (`$IncludeDataVolumes`). Flyttbara diskar ignoreras.
 - Flaggar volymer som saknar ett RecoveryPassword-skydd.
-- Ett skydd räknas som sparat om Swedavia-markören `HKLM\SOFTWARE\Swedavia\IntuneRemediations\BitLockerEscrow\<Id>` finns **eller** om event 845 med skyddets ID finns i BitLocker-loggarna.
+- Ett skydd räknas som sparat om markören `HKLM\SOFTWARE\IntuneRemediations\BitLockerEscrow\<Id>` finns **eller** om event 845 med skyddets ID finns i BitLocker-loggarna.
 - Okrypterade klienter rapporteras men flaggas inte. Kryptering hanteras av policy.
 
 ## Remediation
@@ -30,7 +30,7 @@ Redigera regionen **Configuration** överst i skripten. Värden som finns i båd
 
 ```powershell
 $IncludeDataVolumes = $true
-$MarkerKey          = 'HKLM:\SOFTWARE\Swedavia\IntuneRemediations\BitLockerEscrow'
+$MarkerKey          = 'HKLM:\SOFTWARE\IntuneRemediations\BitLockerEscrow'
 ```
 
 ## Skapa remediation i Intune
@@ -39,8 +39,8 @@ $MarkerKey          = 'HKLM:\SOFTWARE\Swedavia\IntuneRemediations\BitLockerEscro
 
 | Inställning | Värde |
 |---|---|
-| Name | `Swedavia - BitLocker Escrow to Entra ID` |
-| Publisher | Swedavia |
+| Name | `BitLocker Escrow to Entra ID` |
+| Publisher | Er organisation |
 | Detection script file | `Detect-BitLockerEntraEscrow.ps1` |
 | Remediation script file | `Remediate-BitLockerEntraEscrow.ps1` |
 | Run this script using the logged-on credentials | **No** (körs som SYSTEM) |
@@ -52,9 +52,9 @@ Rekommendation: kör detekteringen ensam mot en pilotgrupp i en vecka innan reme
 
 ## Utdata och logg
 
-Varje rad till Intune börjar med `v1.0.1 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
+Varje rad till Intune börjar med `v1.0.2 | <STATUS> | …`, där STATUS är `OK`, `ISSUE`, `REMEDIATED`, `FAILED`, `MANUAL ACTION` eller `ERROR`.
 
-Logg: `C:\ProgramData\Swedavia\Logs\Intune-BitLockerEntraEscrow.log`
+Logg: `C:\ProgramData\IntuneRemediations\Logs\Intune-BitLockerEntraEscrow.log`
 
 ## Att tänka på
 
@@ -65,5 +65,6 @@ Logg: `C:\ProgramData\Swedavia\Logs\Intune-BitLockerEntraEscrow.log`
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard (`Swedavia\Logs\Intune-BitLockerEntraEscrow.log`) |
+| 1.0.2 | 2026-12-22 | Företagsnamnet borttaget: neutrala namn och sökvägar |
+| 1.0.1 | 2026-12-03 | Loggsökväg anpassad till repo-standard |
 | 1.0.0 | 2026-11-25 | Första versionen |
