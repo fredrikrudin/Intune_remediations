@@ -1,6 +1,6 @@
 # Intune-OfficeC2RUpdateHealth v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-07` – Microsoft 365 Apps Update Health. Stöd för flytten av arbetsbelastningen *Office Click-to-Run apps*. ConfigMgr sätter `OfficeMgmtCOM = 1`, vilket gör att Office väntar på uppdateringar från ConfigMgr och blockerar uppdateringar från CDN/Intune.
 

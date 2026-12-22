@@ -1,6 +1,6 @@
 # Intune-StaleGroupPolicy v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-10` – Stale Group Policy Refresh. Hittar domänanslutna klienter, ofta distansanvändare, som inte har hämtat datorpolicy på länge.
 

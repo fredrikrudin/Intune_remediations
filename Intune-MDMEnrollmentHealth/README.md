@@ -1,6 +1,6 @@
 # Intune-MDMEnrollmentHealth v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-02` – MDM Enrollment Health. Hittar klienter där MDM-kanalen (OMA-DM) är trasig trots att Intune Management Extension fungerar. IME har en egen kanal, och remediations körs via den.
 

@@ -1,6 +1,6 @@
 # Intune-DefenderHealth v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-05` – Defender Health. Stöd för flytten av arbetsbelastningen *Endpoint Protection*. Kontrollerar att Microsoft Defender Antivirus är aktivt och uppdaterat och att SCEP-klienten är borttagen.
 

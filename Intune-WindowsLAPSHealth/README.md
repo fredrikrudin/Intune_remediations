@@ -1,6 +1,6 @@
 # Intune-WindowsLAPSHealth v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-12` – Windows LAPS Health. Kontrollerar att Windows LAPS är konfigurerat och att lösenordet roteras och sparas i katalogen.
 

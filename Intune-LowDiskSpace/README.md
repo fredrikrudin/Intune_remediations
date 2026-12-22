@@ -1,6 +1,6 @@
 # Intune-LowDiskSpace v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-09` – Disk Space Cleanup. Frigör utrymme på systemdisken utan att röra användardata.
 

@@ -1,6 +1,6 @@
 # Intune-TimeSyncHealth v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-11` – Time Sync Health. Klockavvikelse slår ut Kerberos (5 minuters tolerans), validering av Entra-token och certifikatkontroller.
 

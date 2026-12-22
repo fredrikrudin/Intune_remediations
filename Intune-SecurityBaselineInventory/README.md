@@ -1,6 +1,6 @@
 # Intune-SecurityBaselineInventory v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-13` – Security Baseline Inventory. Samlar in data som Intune inte inventerar själv. Resultatet visas i kolumnen *Pre-remediation detection output* och kan exporteras till CSV.
 

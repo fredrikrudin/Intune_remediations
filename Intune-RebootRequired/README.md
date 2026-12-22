@@ -1,6 +1,6 @@
 # Intune-RebootRequired v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-08` – Reboot / Uptime Notification. Visar en toast-notis för användaren när datorn inte har startats om på länge eller har uppdateringar som väntar på omstart. Datorn startas **aldrig** om automatiskt.
 

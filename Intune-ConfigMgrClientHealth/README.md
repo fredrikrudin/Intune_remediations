@@ -1,6 +1,6 @@
 # Intune-ConfigMgrClientHealth v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-04` – ConfigMgr Client Health. Så länge klienterna är co-managed blir arbetsbelastningar som inte är flyttade ohanterade om ConfigMgr-klienten är trasig.
 

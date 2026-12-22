@@ -1,6 +1,6 @@
 # Intune-HybridJoinPRT v1.0.1
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 `SWE-REM-03` – Hybrid Join / PRT Health. Ger en rapport över klienter och användare som kommer att få problem med SSO eller Conditional Access, innan arbetsbelastningar flyttas. Primary Refresh Token (PRT) är per användare och skriptet körs därför i användarkontext.
 
