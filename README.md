@@ -21,6 +21,7 @@ Each remediation lives in its own folder with its scripts and a README (in Swedi
 | [Intune-FirefoxEsrUpdate](Intune-FirefoxEsrUpdate/) | 1.0.0 | Keep Mozilla Firefox ESR on the latest ESR version | Compares the machine-wide Firefox ESR with the latest version on its ESR branch from Mozilla's product-details API (or the newest ESR if the branch is no longer supported, or always with `$AllowMajorUpgrade`). Compliant if Firefox ESR isn't installed or the API can't be reached. | Installs Mozilla's signature-checked ESR MSI (same language and architecture, keeps the `distribution` folder). If Firefox is running, defers and shows a "close Firefox" toast at most once a day. |
 | [Intune-DefaultBrowserEdge](Intune-DefaultBrowserEdge/) | 1.0.0 | Open web links in Edge instead of Chrome | Checks the default associations XML and policy, and the Edge and Chrome `DefaultBrowserSettingEnabled` policies. | Writes the XML and the policies. Windows applies them at every sign-in. Stops if another associations file or policy is already set. |
 | [Intune-ChromeDefaultBrowserPrompt](Intune-ChromeDefaultBrowserPrompt/) | 1.0.0 | Stop Chrome asking to be default browser | Checks that the Chrome policy `DefaultBrowserSettingEnabled` is 0. | Sets the policy in HKLM. |
+| [Intune-TeamsOutlookAddin](Intune-TeamsOutlookAddin/) | 1.1.0 | Enable the Teams Meeting add-in in classic Outlook | Checks `LoadBehavior`, `DoNotDisableAddinList` and Outlook's disabled/crashed add-in lists for the logged-on user. Also reports if the add-in is missing or blocked by policy. | Enables the add-in, stops Outlook from disabling it again, and shows a "restart Outlook" toast if Outlook is running. |
 
 ## Before rollout
 
@@ -39,6 +40,7 @@ Pilot each remediation on a small group first. Some also need action before or a
 | Intune-FirefoxEsrUpdate | Allow `product-details.mozilla.org` and `archive.mozilla.org` for SYSTEM through the proxy. Decide on `$AllowMajorUpgrade` (identical in both scripts). Use an Hourly schedule so deferred updates install once Firefox is closed. |
 | Intune-DefaultBrowserEdge | Hybrid/domain-joined devices only; use the Intune policy in the folder README for Entra-joined devices. Check that no GPO already sets a default associations file. |
 | Intune-ChromeDefaultBrowserPrompt | Not needed on devices that get Intune-DefaultBrowserEdge. Don't set the same Chrome policy to another value through GPO or Settings Catalog. |
+| Intune-TeamsOutlookAddin | Run with the logged-on credentials = **Yes**. Does not install the add-in if it is missing. Check that no Outlook add-in policy blocks it. |
 
 ## Folder layout
 
