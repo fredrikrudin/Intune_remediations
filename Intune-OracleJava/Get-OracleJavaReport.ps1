@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Reads deviceRunStates for the remediation via Microsoft Graph (beta) and
     parses the output from Detect-OracleJava.ps1 into one row per Oracle Java

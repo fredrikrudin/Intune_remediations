@@ -1,6 +1,7 @@
 # Intune-WSUSPolicyLeftovers v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-01` – WSUS Policy Cleanup. Hittar och tar bort kvarlämnade WSUS-, GPO- och ConfigMgr-värden under `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` som blockerar **Windows Update for Business** (WUfB) efter att co-management-arbetsbelastningen *Windows Update policies* har flyttats till Intune.
 

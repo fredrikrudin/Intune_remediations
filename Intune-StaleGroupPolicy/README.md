@@ -1,6 +1,7 @@
 # Intune-StaleGroupPolicy v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-10` – Stale Group Policy Refresh. Hittar domänanslutna klienter, ofta distansanvändare, som inte har hämtat datorpolicy på länge.
 

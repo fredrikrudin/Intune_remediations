@@ -1,7 +1,7 @@
 <#
 ===============================================================================
-  PROPERTY OF SWEDAVIA
-  Internal use only. Do not distribute outside Swedavia without approval.
+  Free to use - no guarantees given
+  Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
   Package   : SWE-REM-12  Windows LAPS Health  (DETECTION ONLY)
   Script    : Detect-WindowsLAPSHealth.ps1

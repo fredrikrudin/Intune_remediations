@@ -1,6 +1,7 @@
 # Intune-SecurityBaselineInventory v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-13` – Security Baseline Inventory. Samlar in data som Intune inte inventerar själv. Resultatet visas i kolumnen *Pre-remediation detection output* och kan exporteras till CSV.
 

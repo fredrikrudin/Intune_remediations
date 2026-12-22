@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Uninstalls Oracle Java (JRE/JDK) found by Detect-OracleJava.ps1.
 

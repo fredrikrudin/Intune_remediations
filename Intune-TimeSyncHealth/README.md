@@ -1,6 +1,7 @@
 # Intune-TimeSyncHealth v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-11` – Time Sync Health. Klockavvikelse slår ut Kerberos (5 minuters tolerans), validering av Entra-token och certifikatkontroller.
 

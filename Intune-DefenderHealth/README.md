@@ -1,6 +1,7 @@
 # Intune-DefenderHealth v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-05` – Defender Health. Stöd för flytten av arbetsbelastningen *Endpoint Protection*. Kontrollerar att Microsoft Defender Antivirus är aktivt och uppdaterat och att SCEP-klienten är borttagen.
 

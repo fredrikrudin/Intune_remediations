@@ -1,6 +1,7 @@
 # Intune-BitLockerEntraEscrow v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-06` – BitLocker Escrow to Entra ID. Klienter som krypterades under MBAM/ConfigMgr har ofta återställningsnyckeln enbart i MBAM eller AD. Den här remediationen ser till att nyckeln också finns i Entra ID/Intune.
 

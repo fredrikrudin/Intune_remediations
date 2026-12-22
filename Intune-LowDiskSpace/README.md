@@ -1,6 +1,7 @@
 # Intune-LowDiskSpace v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-09` – Disk Space Cleanup. Frigör utrymme på systemdisken utan att röra användardata.
 

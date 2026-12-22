@@ -1,6 +1,7 @@
 # Intune-OracleJava v1.1.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som hittar Oracle Java (JRE/JDK) på klienterna och kan avinstallera det. Detekteringsskriptet går att köra ensamt som ren inventering.
 

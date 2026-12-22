@@ -1,6 +1,7 @@
 # Intune-WindowsLAPSHealth v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-12` – Windows LAPS Health. Kontrollerar att Windows LAPS är konfigurerat och att lösenordet roteras och sparas i katalogen.
 

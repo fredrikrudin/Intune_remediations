@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Checks that the managed favorites policies are set with the expected list:
       - Edge   : HKLM\SOFTWARE\Policies\Microsoft\Edge\ManagedFavorites  (REG_SZ JSON)

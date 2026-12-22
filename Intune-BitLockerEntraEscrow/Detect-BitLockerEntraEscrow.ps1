@@ -1,7 +1,7 @@
 <#
 ===============================================================================
-  PROPERTY OF SWEDAVIA
-  Internal use only. Do not distribute outside Swedavia without approval.
+  Free to use - no guarantees given
+  Source: https://github.com/fredrikrudin/Intune_remediations
 ===============================================================================
   Package   : SWE-REM-06  BitLocker Recovery Key Escrow to Entra ID
   Script    : Detect-BitLockerEntraEscrow.ps1

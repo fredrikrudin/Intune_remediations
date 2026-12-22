@@ -1,6 +1,7 @@
 # Intune-RebootRequired v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-08` – Reboot / Uptime Notification. Visar en toast-notis för användaren när datorn inte har startats om på länge eller har uppdateringar som väntar på omstart. Datorn startas **aldrig** om automatiskt.
 

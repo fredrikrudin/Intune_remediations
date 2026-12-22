@@ -1,6 +1,7 @@
 # Intune-HybridJoinPRT v1.0.1
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 `SWE-REM-03` – Hybrid Join / PRT Health. Ger en rapport över klienter och användare som kommer att få problem med SSO eller Conditional Access, innan arbetsbelastningar flyttas. Primary Refresh Token (PRT) är per användare och skriptet körs därför i användarkontext.
 
