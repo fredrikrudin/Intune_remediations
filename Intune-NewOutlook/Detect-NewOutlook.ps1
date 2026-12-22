@@ -3,7 +3,7 @@
     Intune Remediation - Detect the new Outlook for Windows app.
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Checks for the new Outlook for Windows (Microsoft.OutlookForWindows):
       - Appx package installed for any user
@@ -19,7 +19,7 @@
     Script    : Detect-NewOutlook.ps1
     Version   : 1.0.0
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.0.0  2026-12-03  First version.

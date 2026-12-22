@@ -3,7 +3,7 @@
     Intune Remediation - Detect Windows "Take a Test" kiosk mode.
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Checks that the SecureAssessment CSP is set through the MDM WMI bridge
     (root\cimv2\mdm\dmmap, class MDM_SecureAssessment):
@@ -20,7 +20,7 @@
     Script    : Detect-TakeATest.ps1
     Version   : 1.0.0
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.0.0  2026-12-03  First version.

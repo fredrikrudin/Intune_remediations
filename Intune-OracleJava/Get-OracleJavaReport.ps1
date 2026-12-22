@@ -3,7 +3,7 @@
     Exports the result of the "Detect Oracle Java" Intune remediation to CSV.
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Reads deviceRunStates for the remediation via Microsoft Graph (beta) and
     parses the output from Detect-OracleJava.ps1 into one row per Oracle Java
@@ -30,7 +30,7 @@
     Package   : Intune-OracleJava
     Version   : 1.0.0
     Date      : 2026-12-03
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 #>
 
 #Requires -Modules Microsoft.Graph.Authentication

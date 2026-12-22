@@ -1,6 +1,6 @@
 # Intune-BrowserFavorites v1.0.0
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 En remediation för Intune som lägger ut standardfavoriter i **Microsoft Edge** och **Google Chrome** för alla användare på klienten. Den använder webbläsarnas egna policyer för hanterade favoriter. Favoriterna visas som en låst mapp (standardnamn *Swedavia*) i favoritfältet. Användarna kan inte ändra eller ta bort mappen, men deras egna favoriter påverkas inte.
 

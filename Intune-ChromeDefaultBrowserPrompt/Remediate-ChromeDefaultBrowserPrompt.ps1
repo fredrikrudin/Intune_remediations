@@ -3,7 +3,7 @@
     Sets the Chrome policy DefaultBrowserSettingEnabled to 0, so Chrome stops checking
     whether it is default browser and stops asking to become it.
 .NOTES
-    Property of Swedavia
+    Free to use - no guarantees given
     Name:     Remediate-ChromeDefaultBrowserPrompt.ps1
     Version:  1.0.0
     Context:  SYSTEM, 64-bit PowerShell

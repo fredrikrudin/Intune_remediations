@@ -1,6 +1,6 @@
 # Intune-CompanyPortal v1.0.0
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 En remediation för Intune som ser till att Intune Company Portal (`Microsoft.CompanyPortal`) finns på klienten. Den körs som SYSTEM och installerar **utan winget**, eftersom winget är blockerat i Swedavias miljö.
 

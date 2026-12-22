@@ -16,7 +16,7 @@
     review the log, then set it to $false.
 
 .NOTES
-    Property of Swedavia
+    Free to use - no guarantees given
     Version   : 1.0.0
     Date      : 2026-11-25
     Run as    : SYSTEM, 64-bit PowerShell

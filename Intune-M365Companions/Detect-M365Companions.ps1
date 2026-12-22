@@ -3,7 +3,7 @@
     Intune Remediation - Detect the Microsoft 365 Companion apps.
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Checks for the Microsoft 365 Companion apps (People, Files, Calendar),
     Appx package Microsoft.M365Companions:
@@ -18,7 +18,7 @@
     Script    : Detect-M365Companions.ps1
     Version   : 1.0.0
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.0.0  2026-12-03  First version.

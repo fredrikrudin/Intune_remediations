@@ -4,7 +4,7 @@
 .DESCRIPTION
     Sets LoadBehavior, clears Outlook's disabled lists and prevents automatic disabling. Does not close Outlook; shows a toast asking the user to restart it if it is running.
 .NOTES
-    Property of Swedavia
+    Free to use - no guarantees given
     Name:    Remediate-TeamsOutlookAddin.ps1
     Version: 1.1.0
     Date:    2026-12-22

@@ -3,7 +3,7 @@
     Intune Remediation - Uninstall Oracle Java.
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Uninstalls Oracle Java (JRE/JDK) found by Detect-OracleJava.ps1.
 
@@ -38,7 +38,7 @@
     Version   : 1.1.0
     Date      : 2026-12-03
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.1.0  2026-12-03  First version (package 1.1.0).

@@ -1,10 +1,10 @@
 # Intune Remediations
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 Collection of Microsoft Intune Remediations (detection + remediation scripts) built while moving Swedavia clients from ConfigMgr co-management to full Intune management.
 
-Each remediation lives in its own folder with its scripts and a README (in Swedish) describing what it does, configuration, Intune settings, limitations and version history. All scripts are marked **Property of Swedavia** and carry a version number in the script header and in the folder README.
+Each remediation lives in its own folder with its scripts and a README (in Swedish) describing what it does, configuration, Intune settings, limitations and version history. All scripts are marked **Free to use - no guarantees given** and carry a version number in the script header and in the folder README.
 
 ## Remediations
 

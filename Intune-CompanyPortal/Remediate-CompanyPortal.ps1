@@ -3,7 +3,7 @@
     Intune Remediation - Install the Intune Company Portal app without winget.
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Installs the Intune Company Portal (Microsoft.CompanyPortal) as SYSTEM
     without winget (winget is blocked in the Swedavia environment).
@@ -28,7 +28,7 @@
     Script    : Remediate-CompanyPortal.ps1
     Version   : 1.0.0
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.0.0  2026-12-17  First version.

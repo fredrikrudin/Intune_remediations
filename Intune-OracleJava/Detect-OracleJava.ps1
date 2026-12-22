@@ -3,7 +3,7 @@
     Intune Remediation - Detect Oracle Java (detection only).
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Inventories Oracle Java (JRE/JDK) on the client and reports the result in
     Intune ("Pre-remediation detection output").
@@ -39,7 +39,7 @@
     Version   : 1.1.0
     Date      : 2026-12-03
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.0.0  2026-12-03  First version.

@@ -4,7 +4,7 @@
 .DESCRIPTION
     Exit 0 = enabled or not applicable. Exit 1 = needs remediation.
 .NOTES
-    Property of Swedavia
+    Free to use - no guarantees given
     Name:    Detect-TeamsOutlookAddin.ps1
     Version: 1.1.0
     Date:    2026-12-22

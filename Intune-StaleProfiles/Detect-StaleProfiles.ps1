@@ -16,7 +16,7 @@
     bumped by AV scans, Windows Update and indexing and make every profile look "fresh".
 
 .NOTES
-    Property of Swedavia
+    Free to use - no guarantees given
     Version   : 1.0.0
     Date      : 2026-11-25
     Run as    : SYSTEM, 64-bit PowerShell

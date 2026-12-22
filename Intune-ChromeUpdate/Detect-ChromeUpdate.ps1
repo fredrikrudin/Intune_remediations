@@ -3,7 +3,7 @@
     Intune Remediation - Detect outdated Google Chrome.
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Compares the machine-wide Google Chrome install (Program Files) with the
     latest Stable version published by Google (VersionHistory API).
@@ -23,7 +23,7 @@
     Script    : Detect-ChromeUpdate.ps1
     Version   : 1.1.0
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.1.0  2026-12-17  Version aligned with remediation script (no logic change).

@@ -3,7 +3,7 @@
     Intune Remediation - Set default browser favorites (Edge + Chrome).
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Writes the managed favorites policies for all users on the device:
       - Edge   : HKLM\SOFTWARE\Policies\Microsoft\Edge\ManagedFavorites  (REG_SZ JSON)
@@ -24,7 +24,7 @@
     Script    : Remediate-BrowserFavorites.ps1
     Version   : 1.0.0
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.0.0  2026-11-25  First version.

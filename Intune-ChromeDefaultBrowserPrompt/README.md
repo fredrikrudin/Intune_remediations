@@ -1,6 +1,6 @@
 # Intune-ChromeDefaultBrowserPrompt v1.0.0
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 En remediation för Intune som hindrar **Google Chrome** från att kontrollera om den är standardwebbläsare och från att be om att bli det. Den sätter `DefaultBrowserSettingEnabled` = 0 (REG_DWORD) i `HKLM\SOFTWARE\Policies\Google\Chrome`. Övriga Chrome-policyer påverkas inte.
 

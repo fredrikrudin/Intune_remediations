@@ -1,6 +1,6 @@
 # Intune-FirefoxEsrUpdate v1.0.0
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 En remediation för Intune som håller Mozilla Firefox ESR (maskininstallation) på senaste ESR-versionen. Den körs som SYSTEM, installerar Mozillas officiella ESR-MSI och ber användaren stänga Firefox när uppdateringen inte kan installeras för att Firefox är igång.
 

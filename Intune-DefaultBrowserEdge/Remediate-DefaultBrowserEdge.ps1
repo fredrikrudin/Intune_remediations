@@ -3,7 +3,7 @@
     Enforces Microsoft Edge as default browser (http, https, .htm, .html) through the
     Windows default associations policy. Takes effect at the user's next sign-in.
 .NOTES
-    Property of Swedavia
+    Free to use - no guarantees given
     Name:     Remediate-DefaultBrowserEdge.ps1
     Version:  1.0.0
     Context:  SYSTEM, 64-bit PowerShell

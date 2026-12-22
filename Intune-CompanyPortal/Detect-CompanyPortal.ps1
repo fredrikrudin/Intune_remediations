@@ -3,7 +3,7 @@
     Intune Remediation - Detect the Intune Company Portal app.
 
 .DESCRIPTION
-    Property of Swedavia.
+    Free to use - no guarantees given.
 
     Checks that the Intune Company Portal (Microsoft.CompanyPortal) is present:
       - Provisioned package (installed for all users), or
@@ -18,7 +18,7 @@
     Script    : Detect-CompanyPortal.ps1
     Version   : 1.0.0
     Run as    : SYSTEM, 64-bit PowerShell
-    Owner     : Property of Swedavia
+    License   : Free to use - no guarantees given
 
     Changelog :
       1.0.0  2026-12-17  First version.

@@ -1,6 +1,6 @@
 # Intune-NewOutlook v1.0.0
 
-**Property of Swedavia**
+**Free to use - no guarantees given**
 
 En remediation för Intune som tar bort nya Outlook för Windows (`Microsoft.OutlookForWindows`) och hindrar att Windows Update installerar tillbaka den.
 

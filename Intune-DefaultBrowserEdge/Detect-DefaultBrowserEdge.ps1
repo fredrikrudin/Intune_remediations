@@ -2,7 +2,7 @@
 .SYNOPSIS
     Detects whether Microsoft Edge is enforced as default browser (http, https, .htm, .html).
 .NOTES
-    Property of Swedavia
+    Free to use - no guarantees given
     Name:     Detect-DefaultBrowserEdge.ps1
     Version:  1.0.0
     Context:  SYSTEM, 64-bit PowerShell
