@@ -1,6 +1,7 @@
 # Intune-ChromeUpdate v1.1.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som håller Google Chrome (maskininstallation i Program Files) på senaste Stable-versionen. Den körs som SYSTEM, installerar Googles officiella Enterprise-MSI och visar en notis till användaren när Chrome behöver startas om.
 

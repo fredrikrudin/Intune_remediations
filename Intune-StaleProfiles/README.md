@@ -1,6 +1,7 @@
 # Intune-StaleProfiles v1.0.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som städar gamla användarprofiler och kvarlämnade filer på delade Windows 11-datorer. Profiler som inte använts på ett visst antal dagar tas bort, liksom trasiga profilposter i registret, föräldralösa mappar i `C:\Users`, TEMP-profiler och gamla filer i `C:\Windows\Temp`.
 

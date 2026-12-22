@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Checks that the SecureAssessment CSP is set through the MDM WMI bridge
     (root\cimv2\mdm\dmmap, class MDM_SecureAssessment):

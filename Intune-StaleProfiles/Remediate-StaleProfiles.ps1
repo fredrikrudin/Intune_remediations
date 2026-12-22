@@ -17,6 +17,7 @@
 
 .NOTES
     Free to use - no guarantees given
+    Source: https://github.com/fredrikrudin/Intune_remediations
     Version   : 1.0.0
     Date      : 2026-11-25
     Run as    : SYSTEM, 64-bit PowerShell

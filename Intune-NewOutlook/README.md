@@ -1,6 +1,7 @@
 # Intune-NewOutlook v1.0.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som tar bort nya Outlook för Windows (`Microsoft.OutlookForWindows`) och hindrar att Windows Update installerar tillbaka den.
 

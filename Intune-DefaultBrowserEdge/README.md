@@ -1,6 +1,7 @@
 # Intune-DefaultBrowserEdge v1.0.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som gör att http/https-länkar och .htm/.html-filer öppnas i **Microsoft Edge** i stället för Chrome. Windows tillämpar kopplingarna vid **varje inloggning**. Användaren kan byta webbläsare under sessionen, men Edge återställs vid nästa inloggning. PDF påverkas inte.
 

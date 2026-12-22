@@ -1,6 +1,7 @@
 # Intune-TeamsOutlookAddin v1.1.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som aktiverar **Teams-mötestillägget** (`TeamsAddin.FastConnect`) i **klassiska Outlook** när det har inaktiverats. Nya Outlook har Teams-möten inbyggt och använder inte tillägget.
 

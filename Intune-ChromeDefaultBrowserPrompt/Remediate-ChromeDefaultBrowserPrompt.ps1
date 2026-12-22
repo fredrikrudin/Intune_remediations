@@ -4,6 +4,7 @@
     whether it is default browser and stops asking to become it.
 .NOTES
     Free to use - no guarantees given
+    Source: https://github.com/fredrikrudin/Intune_remediations
     Name:     Remediate-ChromeDefaultBrowserPrompt.ps1
     Version:  1.0.0
     Context:  SYSTEM, 64-bit PowerShell

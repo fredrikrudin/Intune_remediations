@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Installs the Intune Company Portal (Microsoft.CompanyPortal) as SYSTEM
     without winget (winget is blocked in the Swedavia environment).

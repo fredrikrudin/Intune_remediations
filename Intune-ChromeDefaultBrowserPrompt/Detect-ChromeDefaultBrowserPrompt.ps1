@@ -3,6 +3,7 @@
     Detects whether Chrome is blocked by policy from checking for, or asking to be, default browser.
 .NOTES
     Free to use - no guarantees given
+    Source: https://github.com/fredrikrudin/Intune_remediations
     Name:     Detect-ChromeDefaultBrowserPrompt.ps1
     Version:  1.0.0
     Context:  SYSTEM, 64-bit PowerShell

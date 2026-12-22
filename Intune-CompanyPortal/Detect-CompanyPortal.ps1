@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Checks that the Intune Company Portal (Microsoft.CompanyPortal) is present:
       - Provisioned package (installed for all users), or

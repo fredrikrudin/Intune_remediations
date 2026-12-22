@@ -1,6 +1,7 @@
 # Intune-TakeATest v1.0.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som sätter en delad Windows-klient i **Take a Test** i kioskläge. Efter utloggning syns ett testkonto på inloggningsskärmen. När man loggar in med det startar appen Take a Test i låst läge med det konfigurerade prov-URL:et, och inga andra appar kan köras.
 

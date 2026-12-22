@@ -1,6 +1,7 @@
 # Intune-M365Companions v1.0.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som tar bort Microsoft 365 Companion-apparna (People, Files och Calendar), Appx-paketet `Microsoft.M365Companions`.
 

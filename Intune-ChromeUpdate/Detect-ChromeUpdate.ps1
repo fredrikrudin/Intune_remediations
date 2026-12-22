@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Compares the machine-wide Google Chrome install (Program Files) with the
     latest Stable version published by Google (VersionHistory API).

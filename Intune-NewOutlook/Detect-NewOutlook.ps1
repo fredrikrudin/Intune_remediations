@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Checks for the new Outlook for Windows (Microsoft.OutlookForWindows):
       - Appx package installed for any user

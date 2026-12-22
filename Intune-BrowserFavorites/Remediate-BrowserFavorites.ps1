@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Writes the managed favorites policies for all users on the device:
       - Edge   : HKLM\SOFTWARE\Policies\Microsoft\Edge\ManagedFavorites  (REG_SZ JSON)

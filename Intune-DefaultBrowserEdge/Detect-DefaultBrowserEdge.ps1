@@ -3,6 +3,7 @@
     Detects whether Microsoft Edge is enforced as default browser (http, https, .htm, .html).
 .NOTES
     Free to use - no guarantees given
+    Source: https://github.com/fredrikrudin/Intune_remediations
     Name:     Detect-DefaultBrowserEdge.ps1
     Version:  1.0.0
     Context:  SYSTEM, 64-bit PowerShell

@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Removes the new Outlook for Windows (Microsoft.OutlookForWindows):
       1. Appx package for all existing users

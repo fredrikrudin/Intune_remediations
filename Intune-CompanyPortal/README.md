@@ -1,6 +1,7 @@
 # Intune-CompanyPortal v1.0.0
 
-**Free to use - no guarantees given**
+**Free to use - no guarantees given**  
+Source: https://github.com/fredrikrudin/Intune_remediations
 
 En remediation för Intune som ser till att Intune Company Portal (`Microsoft.CompanyPortal`) finns på klienten. Den körs som SYSTEM och installerar **utan winget**, eftersom winget är blockerat i Swedavias miljö.
 

@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Removes the Microsoft 365 Companion apps (People, Files, Calendar),
     Appx package Microsoft.M365Companions:

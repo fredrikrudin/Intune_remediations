@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Downloads Google's official 64-bit Enterprise MSI, verifies its digital
     signature (Google LLC) and installs it silently over the existing

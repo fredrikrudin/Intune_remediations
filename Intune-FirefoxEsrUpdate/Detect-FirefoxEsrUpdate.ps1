@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Compares the machine-wide Firefox ESR install with the latest ESR version
     published by Mozilla (product-details API).

@@ -4,6 +4,7 @@
     Windows default associations policy. Takes effect at the user's next sign-in.
 .NOTES
     Free to use - no guarantees given
+    Source: https://github.com/fredrikrudin/Intune_remediations
     Name:     Remediate-DefaultBrowserEdge.ps1
     Version:  1.0.0
     Context:  SYSTEM, 64-bit PowerShell

@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Inventories Oracle Java (JRE/JDK) on the client and reports the result in
     Intune ("Pre-remediation detection output").

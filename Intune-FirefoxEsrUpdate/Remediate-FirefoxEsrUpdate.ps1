@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     Free to use - no guarantees given.
+    Source: https://github.com/fredrikrudin/Intune_remediations
 
     Downloads Mozilla's official Firefox ESR MSI for the target version (same
     language and architecture as the installed Firefox), verifies its digital
